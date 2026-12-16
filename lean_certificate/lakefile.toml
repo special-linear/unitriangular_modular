@@ -1,6 +1,6 @@
 name = "lean_certificate"
 version = "0.1.0"
-defaultTargets = ["UnitriangularModularDiameter"]
+defaultTargets = ["UnitriangularModularDiameter", "FixedModulusDiameter"]
 
 [[require]]
 name = "mathlib"
@@ -10,3 +10,6 @@ rev = "v4.36.0"
 
 [[lean_lib]]
 name = "UnitriangularModularDiameter"
+
+[[lean_lib]]
+name = "FixedModulusDiameter"
