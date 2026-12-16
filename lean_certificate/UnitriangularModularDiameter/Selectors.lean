@@ -150,6 +150,14 @@ private theorem pair_normal_form (p : Adjacent d) (w : Word d) (hw : w.Supported
         _ = Z z * (Y e * Y y) * X x := by rw [(hY z e).symm.eq]; group
         _ = _ := by rw [show Y e * Y y = Y (e + y) from rootElement_mul _ _ _]
 
+/-- Two-color identities can be checked on the three integer inventories. -/
+theorem eval_eq_of_pair_inventories (p : Adjacent d) (u v : Word d)
+    (hu : u.SupportedOn p.colors) (hv : v.SupportedOn p.colors)
+    (h₁ : u.netInventory p.first = v.netInventory p.first)
+    (h₂ : u.netInventory p.second = v.netInventory p.second)
+    (h₃ : u.pairInventory p = v.pairInventory p) : u.eval m = v.eval m := by
+  rw [pair_normal_form p u hu, pair_normal_form p v hv, h₁, h₂, h₃]
+
 theorem supported_of_literal_inventory (w : Word d) (s : Finset (Fin d))
     (h : ∀ c ∉ s, w.literalInventory c = 0) : w.SupportedOn s := by
   intro a ha
