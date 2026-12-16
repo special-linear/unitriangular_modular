@@ -1,6 +1,7 @@
 # Unitriangular modular diameter
 
-This Lake package has two libraries for *Unitriangular modular diameter*.
+This Lake package has three libraries for *Unitriangular modular diameter* and
+the accompanying notes.
 
 - Import [`UnitriangularModularDiameter`](UnitriangularModularDiameter.lean) for
   the introduction through §2.1.
@@ -8,6 +9,10 @@ This Lake package has two libraries for *Unitriangular modular diameter*.
   the group and words from `UnitriangularModularDiameter.Basic` and the
   two-color normal form from `UnitriangularModularDiameter.Selectors`.
   Its theorems are in `UnitriangularModularDiameter.FixedModulus`.
+- Import [`FixedModulusAsymptotics`](FixedModulusAsymptotics.lean) for the new
+  coefficient bounds. The new statements use `sorry` and share the definitions
+  and namespace of `FixedModulusDiameter`. Both earlier libraries build
+  independently of these statements.
 
 | Paper | Lean module |
 | --- | --- |
@@ -24,11 +29,28 @@ This Lake package has two libraries for *Unitriangular modular diameter*.
 
 ## Build
 
-From `lean_certificate`, run `lake build` for both libraries or
-`lake build FixedModulusDiameter` for §3 and its dependencies.
+From `lean_certificate`, run `lake build` for all three libraries,
+`lake build FixedModulusDiameter` for §3 and its dependencies, or
+`lake build FixedModulusAsymptotics` to check the new statements.
 On a fresh checkout, `lake exe cache get` fetches precompiled Mathlib artifacts.
 Elan selects the version in `lean-toolchain`, and Lake uses the revisions in
 `lake-manifest.json`.
+
+## Coefficient statements
+
+The theorem names follow the index in `unitriangular-diameter-asymptotics.md`.
+
+- [Lower](FixedModulusAsymptotics/Lower.lean) states LG with the exact constant
+  317/50, plus L2 and L4–L10. L4 transfers L2 by reduction modulo 2. The
+  eight-place decimals are exact fractions with denominator 10⁸.
+- [Upper](FixedModulusAsymptotics/Upper.lean) states U2–U17, U19, U23 and UG.
+  In UG the outer limit superior varies the modulus. UB is an alias for the
+  proved theorem `proposition3_limsup`. The statement `U3_ternary` records
+  the sharper bound C₃ ≤ 81409/101262 from `ternary-diameter.md`.
+
+The index entries obtained by evaluating LG have no separate declarations.
+L3 uses its universal lower bound 1/2. L11–L17, L19 and L23 use its
+logarithmic term.
 
 ## Proofs in §3
 
