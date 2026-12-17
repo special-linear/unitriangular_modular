@@ -28,7 +28,7 @@ private theorem sample_exists (a : ZMod m) :
   let g := Matrix.GeneralLinearGroup.mk'' A hu
   exact ⟨⟨g, (mem_unitriangularSubgroup_iff g).mpr ⟨ht,hd⟩⟩, rfl⟩
 
-private theorem word_step (f : ZMod m →+* ZMod p) (i : Fin d) (ε : ℤˣ) (w : Word d) :
+theorem word_step (f : ZMod m →+* ZMod p) (i : Fin d) (ε : ℤˣ) (w : Word d) :
     (matrix (Word.eval ((i,ε)::w) m)).map f =
       Matrix.transvection i.castSucc i.succ ((ε : ℤ) : ZMod p) *
         (matrix (w.eval m)).map f := by

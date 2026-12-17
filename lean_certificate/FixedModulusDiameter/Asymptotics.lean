@@ -59,7 +59,7 @@ private theorem lower_estimate (hm : 2 ≤ m) {n : ℕ} (hn : 3 ≤ n) :
   unfold D
   exact_mod_cast h
 
-private theorem linear_limit (a b : ℝ) :
+theorem linear_limit (a b : ℝ) :
     Tendsto (fun n : ℕ => a + b / (n : ℝ)) atTop (𝓝 a) := by
   simpa using (tendsto_const_nhds (x := a)).add
     (tendsto_const_nhds (x := b) |>.div_atTop (tendsto_natCast_atTop_atTop (R := ℝ)))
@@ -73,15 +73,15 @@ private theorem eventual_upper (hm : 2 ≤ m) :
   refine (upper_estimate hm hn).trans_eq ?_
   field_simp
 
-private theorem bounded_upper (hm : 2 ≤ m) :
+theorem bounded_upper (hm : 2 ≤ m) :
     atTop.IsBoundedUnder (· ≤ ·) (fun n : ℕ => D n m / (n : ℝ) ^ 2) :=
   (linear_limit _ _).isBoundedUnder_le.mono_le (eventual_upper hm)
 
-private theorem bounded_lower (m : ℕ) :
+theorem bounded_lower (m : ℕ) :
     atTop.IsBoundedUnder (· ≥ ·) (fun n : ℕ => D n m / (n : ℝ) ^ 2) :=
   isBoundedUnder_of_eventually_ge (a := 0) (.of_forall fun _ => by unfold D; positivity)
 
-private theorem coefficient_le (hm : 2 ≤ m) : lowerCoefficient m ≤ upperCoefficient m :=
+theorem coefficient_le (hm : 2 ≤ m) : lowerCoefficient m ≤ upperCoefficient m :=
   liminf_le_limsup (bounded_upper hm) (bounded_lower m)
 
 /-- Proposition 3, asymptotic conclusion. -/
@@ -91,7 +91,7 @@ theorem proposition3_limsup (hm : 2 ≤ m) :
     (bounded_lower m).isCoboundedUnder_le (linear_limit _ _).isBoundedUnder_le).trans_eq
       (linear_limit _ _).limsup_eq
 
-private theorem lower_of_quadratic (hm : 2 ≤ m) (a b : ℝ)
+theorem lower_of_quadratic (hm : 2 ≤ m) (a b : ℝ)
     (h : ∀ n : ℕ, 3 ≤ n → a * (n : ℝ) ^ 2 + b * n ≤ D n m) :
     a ≤ lowerCoefficient m := by
   refine (linear_limit a b).liminf_eq.symm.le.trans (liminf_le_liminf ?_

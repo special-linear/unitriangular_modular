@@ -9,10 +9,9 @@ the accompanying notes.
   the group and words from `UnitriangularModularDiameter.Basic` and the
   two-color normal form from `UnitriangularModularDiameter.Selectors`.
   Its theorems are in `UnitriangularModularDiameter.FixedModulus`.
-- Import [`FixedModulusAsymptotics`](FixedModulusAsymptotics.lean) for the new
-  coefficient bounds. The new statements use `sorry` and share the definitions
-  and namespace of `FixedModulusDiameter`. Both earlier libraries build
-  independently of these statements.
+- Import [`FixedModulusAsymptotics`](FixedModulusAsymptotics.lean) for the
+  coefficient bounds in the two notes. It shares the definitions and namespace
+  of `FixedModulusDiameter`. Both earlier libraries build independently.
 
 | Paper | Lean module |
 | --- | --- |
@@ -31,12 +30,12 @@ the accompanying notes.
 
 From `lean_certificate`, run `lake build` for all three libraries,
 `lake build FixedModulusDiameter` for §3 and its dependencies, or
-`lake build FixedModulusAsymptotics` to check the new statements.
+`lake build FixedModulusAsymptotics` to check the coefficient bounds.
 On a fresh checkout, `lake exe cache get` fetches precompiled Mathlib artifacts.
 Elan selects the version in `lean-toolchain`, and Lake uses the revisions in
 `lake-manifest.json`.
 
-## Coefficient statements
+## Coefficient bounds and proof status
 
 The theorem names follow the index in `unitriangular-diameter-asymptotics.md`.
 
@@ -51,6 +50,29 @@ The theorem names follow the index in `unitriangular-diameter-asymptotics.md`.
 The index entries obtained by evaluating LG have no separate declarations.
 L3 uses its universal lower bound 1/2. L11–L17, L19 and L23 use its
 logarithmic term.
+
+The following results are independent of `sorry`.
+
+- LG uses the local exclusions in [Exclusions](FixedModulusAsymptotics/Exclusions.lean)
+  and the rational certificate proved in [Closure](FixedModulusAsymptotics/Closure.lean).
+- U9 uses a finite two-coordinate check, pivot averaging and a bounded prefix.
+  [Batch](FixedModulusAsymptotics/Batch.lean) accounts for the exceptional pivots.
+- U10–U17, U19 and U23 use the path witnesses in
+  [certificates](FixedModulusAsymptotics/certificates/). Lean checks each schedule,
+  potential and transition in [Certificate](FixedModulusAsymptotics/Certificate.lean)
+  and [Checks](FixedModulusAsymptotics/Checks.lean). Python with NumPy is needed
+  only to regenerate the witnesses. U9 and the path certificates use
+  `native_decide`, which trusts Lean's native compiler.
+- UB reuses the §3 proof.
+
+The remaining bounds have partial proofs. L2 and L4–L10 depend on
+`Traces.estimate` in [Weighted](FixedModulusAsymptotics/Weighted.lean).
+For U2–U8 and `U3_ternary`, the prices and amortization are proved in
+[Prices](FixedModulusAsymptotics/Prices.lean) and
+[Amortization](FixedModulusAsymptotics/Amortization.lean). Realizing the
+prices by repeated eliminations remains open. For UG the finite profile
+certificate and digit lift in [Mean](FixedModulusAsymptotics/Mean.lean)
+remain open. Use `#print axioms` on a theorem to check its dependencies.
 
 ## Proofs in §3
 

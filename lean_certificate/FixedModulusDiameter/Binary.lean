@@ -16,32 +16,32 @@ set_option autoImplicit false
 
 variable {d m k l : ℕ}
 
-private def Cost (g : Unitriangular d m) (k : ℕ) : Prop :=
+def Cost (g : Unitriangular d m) (k : ℕ) : Prop :=
   ∀ u, (cayleyGraph d m).edist u (u * g) ≤ (k : ℕ∞)
 
 variable {a b : Unitriangular d m}
 
-private theorem Cost.weaken (h : Cost a k) (hle : k ≤ l) : Cost a l :=
+theorem Cost.weaken (h : Cost a k) (hle : k ≤ l) : Cost a l :=
   fun u => (h u).trans (by exact_mod_cast hle)
 
-private theorem Cost.mul (ha : Cost a k) (hb : Cost b l) : Cost (a * b) (k + l) := by
+theorem Cost.mul (ha : Cost a k) (hb : Cost b l) : Cost (a * b) (k + l) := by
   intro u
   rw [← mul_assoc, Nat.cast_add]
   exact SimpleGraph.edist_triangle.trans (add_le_add (ha u) (hb (u * a)))
 
-private theorem Cost.inv (ha : Cost a k) : Cost a⁻¹ k := by
+theorem Cost.inv (ha : Cost a k) : Cost a⁻¹ k := by
   intro u
   rw [SimpleGraph.edist_comm]
   simpa using ha (u * a⁻¹)
 
-private theorem trivialCost : Cost (1 : Unitriangular d m) 0 := by
+theorem trivialCost : Cost (1 : Unitriangular d m) 0 := by
   intro u
   simp
 
-private def X (i : Fin d) (z : ℤ) : Unitriangular d m :=
+def X (i : Fin d) (z : ℤ) : Unitriangular d m :=
   generator m i ^ z
 
-private theorem costX (i : Fin d) (z : ℤ) : Cost (X (m := m) i z) z.natAbs := by
+theorem costX (i : Fin d) (z : ℤ) : Cost (X (m := m) i z) z.natAbs := by
   have step : Cost (generator m i) 1 := by
     intro u
     rw [Nat.cast_one, SimpleGraph.edist_le_one_iff_adj_or_eq]
@@ -62,18 +62,18 @@ private theorem matrixX (i : Fin d) (z : ℤ) :
   rw [← rootElement_one_zpow]
   rfl
 
-private theorem col (g : Unitriangular d m) (i : Fin d) (z : ℤ) (r : Fin (d + 1)) :
+theorem col (g : Unitriangular d m) (i : Fin d) (z : ℤ) (r : Fin (d + 1)) :
     matrix (g * X i z) r i.succ =
       matrix g r i.succ + (z : ZMod m) * matrix g r i.castSucc := by
   change (matrix g * matrix (X (m := m) i z)) r i.succ = _
   rw [matrixX, Matrix.mul_transvection_apply_same]
 
-private theorem other (g : Unitriangular d m) (i : Fin d) (z : ℤ) (r j : Fin (d + 1))
+theorem other (g : Unitriangular d m) (i : Fin d) (z : ℤ) (r j : Fin (d + 1))
     (h : j ≠ i.succ) : matrix (g * X i z) r j = matrix g r j := by
   change (matrix g * matrix (X (m := m) i z)) r j = _
   rw [matrixX, Matrix.mul_transvection_apply_of_ne (i := i.castSucc) (j := i.succ) r j h]
 
-private def Fixed (r : ℕ) (g : Unitriangular d m) : Prop :=
+def Fixed (r : ℕ) (g : Unitriangular d m) : Prop :=
   ∀ i : Fin (d + 1), i.val < r → matrix g i = (1 : SquareMatrix d m) i
 
 private theorem row_mul (i : Fin (d + 1)) (h : matrix a i = matrix b i)
@@ -82,26 +82,26 @@ private theorem row_mul (i : Fin (d + 1)) (h : matrix a i = matrix b i)
   change (matrix a * matrix g) i j = (matrix b * matrix g) i j
   simp only [Matrix.mul_apply, h]
 
-private theorem row_cancel (i : Fin (d + 1)) (h : matrix a i = matrix b i) :
+theorem row_cancel (i : Fin (d + 1)) (h : matrix a i = matrix b i) :
     matrix (a * b⁻¹) i = (1 : SquareMatrix d m) i := by
   have he := row_mul i h b⁻¹
   rw [mul_inv_cancel] at he
   exact he
 
-private theorem fixedOne (r : ℕ) : Fixed r (1 : Unitriangular d m) := fun _ _ => rfl
+theorem fixedOne (r : ℕ) : Fixed r (1 : Unitriangular d m) := fun _ _ => rfl
 
-private theorem Fixed.mul {r : ℕ} (ha : Fixed r a) (hb : Fixed r b) : Fixed r (a * b) := by
+theorem Fixed.mul {r : ℕ} (ha : Fixed r a) (hb : Fixed r b) : Fixed r (a * b) := by
   intro i hi
   have h := row_mul (b := 1) i (ha i hi) b
   rw [one_mul] at h
   exact h.trans (hb i hi)
 
-private theorem Fixed.inv {r : ℕ} (ha : Fixed r a) : Fixed r a⁻¹ := by
+theorem Fixed.inv {r : ℕ} (ha : Fixed r a) : Fixed r a⁻¹ := by
   intro i hi
   have h := row_cancel (a := 1) i (ha i hi).symm
   rwa [one_mul] at h
 
-private theorem fixedX (r : ℕ) (i : Fin d) (hi : r ≤ i.val) (z : ℤ) :
+theorem fixedX (r : ℕ) (i : Fin d) (hi : r ≤ i.val) (z : ℤ) :
     Fixed r (X (m := m) i z) := by
   intro j hj
   funext l
