@@ -2,10 +2,15 @@ module
 
 public import FixedModulusAsymptotics.Summation
 import FixedModulusAsymptotics.Batch
+import FixedModulusAsymptotics.BinaryMove
+import FixedModulusAsymptotics.ThreeBound
+import FixedModulusAsymptotics.FourBound
+import FixedModulusAsymptotics.FiveMove
 import FixedModulusAsymptotics.Prices
 import FixedModulusAsymptotics.Triple
-import FixedModulusAsymptotics.Seven
+import FixedModulusAsymptotics.SevenBound
 import FixedModulusAsymptotics.Ternary
+import FixedModulusAsymptotics.TernaryBound
 import FixedModulusAsymptotics.Mean
 import FixedModulusAsymptotics.PathBound
 import Mathlib.Topology.Order.LiminfLimsup
@@ -35,46 +40,34 @@ open Prices
 
 /-- Binary masks (§10, B6). -/
 theorem U2 : upperCoefficient 2 ≤ 373 / 400 := by
-  have h : Available 2 binary := by sorry
-  refine (h.upper (by norm_num) binary_price).trans ?_
-  norm_num
+  exact Sweep.Two.upper
 
 /-- The ternary estimate from §8, M3.3. -/
 theorem U3 : upperCoefficient 3 ≤ 291 / 352 := by
-  have h : Available 3 field3 := by sorry
-  refine (h.upper (by norm_num) field3_price).trans ?_
-  norm_num
+  exact Sweep.Three.upper
 
 /-- The sharper ternary estimate from §7 of `ternary-diameter.md`. -/
 theorem U3_ternary : upperCoefficient 3 ≤ 81409 / 101262 := by
-  have h : Available 3 tokens := by sorry
-  refine (h.upper (by norm_num) token_price).trans ?_
-  norm_num
+  exact Ternary.Realize.upper
 
 theorem U4 : upperCoefficient 4 ≤ 51 / 52 := by
-  have h : Available 4 intervals := by sorry
-  refine (h.upper (by norm_num) interval_price).trans ?_
-  norm_num
+  exact Sweep.Four.upper
 
 theorem U5 : upperCoefficient 5 ≤ 67 / 72 := by
-  have h : Available 5 field5 := by sorry
-  refine (h.upper (by norm_num) field5_price).trans ?_
-  norm_num
+  exact Sweep.Five.upper
 
 /-- The indexed U6 bound. Section 9.4 derives it via the stronger 123/104. -/
 theorem U6 : upperCoefficient 6 ≤ 2599 / 2196 := by
-  have h : Available 6 parity := by sorry
-  refine (h.upper (by norm_num) parity_price).trans ?_
+  refine (Sweep.Six.window.upper Sweep.Six.offer).trans ?_
+  change (246 : ℝ) / (4 * 52) ≤ _
   norm_num
 
 theorem U7 : upperCoefficient 7 ≤ 1007 / 1008 := by
-  have h : Available 7 field7 := by sorry
-  refine (h.upper (by norm_num) field7_price).trans ?_
-  norm_num
+  exact Sweep.Field7.upper
 
 theorem U8 : upperCoefficient 8 ≤ 31 / 24 := by
-  have h : Available 8 oddCount := by sorry
-  refine (h.upper (by norm_num) odd_price).trans ?_
+  refine (Sweep.Eight.window.upper Sweep.Eight.offer).trans ?_
+  change (31 : ℝ) / (4 * 6) ≤ _
   norm_num
 
 /-- M9. First let n grow with h² active rows per block, then let h grow. -/

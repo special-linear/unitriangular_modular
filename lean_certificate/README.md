@@ -44,35 +44,73 @@ The theorem names follow the index in `unitriangular-diameter-asymptotics.md`.
   eight-place decimals are exact fractions with denominator 10⁸.
 - [Upper](FixedModulusAsymptotics/Upper.lean) states U2–U17, U19, U23 and UG.
   In UG the outer limit superior varies the modulus. UB is an alias for the
-  proved theorem `proposition3_limsup`. The statement `U3_ternary` records
+  proved theorem `proposition3_limsup`. `U3_ternary` proves
   the sharper bound C₃ ≤ 81409/101262 from `ternary-diameter.md`.
 
 The index entries obtained by evaluating LG have no separate declarations.
 L3 uses its universal lower bound 1/2. L11–L17, L19 and L23 use its
 logarithmic term.
 
-The following results are independent of `sorry`.
+All 30 public bound names, including UB, are independent of `sorry`.
 
 - LG uses the local exclusions in [Exclusions](FixedModulusAsymptotics/Exclusions.lean)
   and the rational certificate proved in [Closure](FixedModulusAsymptotics/Closure.lean).
+- U2 uses [Cross](FixedModulusAsymptotics/Cross.lean) for the numerical cut
+  and [Pivots](FixedModulusAsymptotics/Pivots.lean) for the three masks.
+  [BinaryMove](FixedModulusAsymptotics/BinaryMove.lean) proves the deletion
+  bound at that cut, including truncated rows.
+- U3 uses [ThreeScan](FixedModulusAsymptotics/ThreeScan.lean) for the good
+  pairs in M3.2 and [ThreePlan](FixedModulusAsymptotics/ThreePlan.lean)
+  for the projection and support estimates.
+- `U3_ternary` uses [Play](FixedModulusAsymptotics/Play.lean) for the paired
+  block estimate and [BlockPrice](FixedModulusAsymptotics/BlockPrice.lean)
+  for a direct sweep followed by a paired sweep. [Restart](FixedModulusAsymptotics/Restart.lean)
+  treats the last visible site. [Cleanup](FixedModulusAsymptotics/Cleanup.lean)
+  charges dependent columns to lost rank. [Action](FixedModulusAsymptotics/Action.lean)
+  applies the cheaper sweep and [TernaryBound](FixedModulusAsymptotics/TernaryBound.lean)
+  proves the limit. The finite checks use `native_decide`.
+- U4 uses the three parity trials in [Parity](FixedModulusAsymptotics/Parity.lean).
+  [FourBound](FixedModulusAsymptotics/FourBound.lean) handles all three kinds
+  of deletion, including a column by itself.
+- U5 uses [FiveStep](FixedModulusAsymptotics/FiveStep.lean) for the
+  adjacent differences and [FiveMean](FixedModulusAsymptotics/FiveMean.lean)
+  for the joint average of the direct and paired prices.
+- U6 and U8 use the two-coordinate averages in [Mix](FixedModulusAsymptotics/Mix.lean)
+  and the paired sweeps in [Offer](FixedModulusAsymptotics/Offer.lean).
+  [Finish](FixedModulusAsymptotics/Finish.lean) sums the costs and removes
+  the boundary error. U6 passes through the stronger bound 123/104.
+- U7 uses [Credit](FixedModulusAsymptotics/Credit.lean) for the projection
+  average, [Act](FixedModulusAsymptotics/Act.lean) for the support after a
+  direct sweep and [SevenBound](FixedModulusAsymptotics/SevenBound.lean)
+  for the limit.
 - U9 uses a finite two-coordinate check, pivot averaging and a bounded prefix.
   [Batch](FixedModulusAsymptotics/Batch.lean) accounts for the exceptional pivots.
 - U10–U17, U19 and U23 use the path witnesses in
   [certificates](FixedModulusAsymptotics/certificates/). Lean checks each schedule,
   potential and transition in [Certificate](FixedModulusAsymptotics/Certificate.lean)
   and [Checks](FixedModulusAsymptotics/Checks.lean). Python with NumPy is needed
-  only to regenerate the witnesses. U9 and the path certificates use
+  only to regenerate the witnesses. U3–U9 and the path certificates use
   `native_decide`, which trusts Lean's native compiler.
+- UG uses [DigitCheck](FixedModulusAsymptotics/DigitCheck.lean) and
+  [DigitIncrement](FixedModulusAsymptotics/DigitIncrement.lean) for the radix-19
+  certificate with `native_decide`. Rebuilding these modules can take several
+  minutes. [Recoding](FixedModulusAsymptotics/Recoding.lean) proves uniformity
+  of the shifted digits, [Carry](FixedModulusAsymptotics/Carry.lean) controls
+  their final carry and [Assembly](FixedModulusAsymptotics/Assembly.lean)
+  bounds the cost of writing a row. [Deletion](FixedModulusAsymptotics/Deletion.lean)
+  proves the recurrence used by [Mean](FixedModulusAsymptotics/Mean.lean).
 - UB reuses the §3 proof.
+- L2 and L4–L10 use the common estimate in
+  [Weighted](FixedModulusAsymptotics/Weighted.lean). The finite word count
+  is in [Bridge](FixedModulusAsymptotics/Bridge.lean). The operator bounds
+  are in [Simultaneous](FixedModulusAsymptotics/Simultaneous.lean) and
+  [TailTests](FixedModulusAsymptotics/TailTests.lean). Lean checks the
+  seven W8 and W9 certificates with `native_decide`. To regenerate the
+  witnesses, run [generate_trace.py](FixedModulusAsymptotics/certificates/generate_trace.py)
+  with Python 3.
 
-The remaining bounds have partial proofs. L2 and L4–L10 depend on
-`Traces.estimate` in [Weighted](FixedModulusAsymptotics/Weighted.lean).
-For U2–U8 and `U3_ternary`, the prices and amortization are proved in
-[Prices](FixedModulusAsymptotics/Prices.lean) and
-[Amortization](FixedModulusAsymptotics/Amortization.lean). Realizing the
-prices by repeated eliminations remains open. For UG the finite profile
-certificate and digit lift in [Mean](FixedModulusAsymptotics/Mean.lean)
-remain open. Use `#print axioms` on a theorem to check its dependencies.
+To check dependencies, import `FixedModulusAsymptotics` and use, for example,
+`#print axioms UnitriangularModularDiameter.FixedModulus.U3_ternary`.
 
 ## Proofs in §3
 
