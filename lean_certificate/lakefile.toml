@@ -16,3 +16,6 @@ name = "FixedModulusDiameter"
 
 [[lean_lib]]
 name = "FixedModulusAsymptotics"
+
+[[lean_lib]]
+name = "ExactDiameters"
