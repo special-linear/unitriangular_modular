@@ -18,7 +18,7 @@ namespace UnitriangularModularDiameter.FixedModulus.Traces
 
 set_option autoImplicit false
 
-/-- The seven choices of transition weights (W9). -/
+/-- The seven choices of transition weights. -/
 inductive Parameters : ℕ → ℝ → ℝ → Prop
   | row2 : Parameters 2 (51587/100000) (6/1000)
   | row5 : Parameters 5 (49315/100000) (25/1000)
@@ -30,7 +30,7 @@ inductive Parameters : ℕ → ℝ → ℝ → Prop
 
 open Path.Raw
 
-/-- W3–W9. The checked norm bounds give a subquadratic logarithmic
+/-- The checked norm bounds give a subquadratic logarithmic
 bound on the continuation at the identity. -/
 theorem envelope {m : ℕ} {z y : ℝ} (h : Parameters m z y) : Envelope z y := by
   cases h with
@@ -63,8 +63,8 @@ theorem envelope {m : ℕ} {z y : ℝ} (h : Parameters m z y) : Envelope z y := 
     norm_num [Input.data,Row10.book,Row10.input] at hh ⊢
     exact hh
 
-/-- Using a lower endpoint in place of
-the exact root in W2 only decreases each weight in the counting inequality. -/
+/-- Replacing the exact root with a lower endpoint can only decrease
+the weights in the counting inequality. -/
 theorem estimate {m : ℕ} {z y t : ℝ} (h : Parameters m z y) (ht : 0 < t)
     (ht' : t < 1) (hlee : lee m t ≤ y/(1-y)) : TraceBound m z y t := by
   apply (envelope h).bound _ _ _ _ _ ht ht'.le hlee

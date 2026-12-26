@@ -51,7 +51,7 @@ theorem word_distance (u : Unitriangular d m) (w : Word d) :
     rw [show u * Word.eval ((i,s)::w) m = v * Word.eval w m by simp [v,Word.eval,mul_assoc]]
     exact SimpleGraph.edist_triangle.trans ((add_le_add h (ih v)).trans_eq (by simp [add_comm]))
 
-/-- G1. Lift a word for the small modulus, shorten it upstairs, then project it. -/
+/-- Lift a word for the small modulus, shorten it upstairs, then project it. -/
 theorem diameter_dvd (hp : 2 ≤ p) (hpm : p ∣ m) (hm : 2 ≤ m) (hd : 1 ≤ d) :
     diameter d p ≤ diameter d m := by
   have fin (k : ℕ) (hk : 2 ≤ k) : diameter d k ≠ ⊤ := by

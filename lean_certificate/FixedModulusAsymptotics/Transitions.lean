@@ -7,7 +7,7 @@ import Mathlib.Tactic.Positivity.Basic
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
 
-/-! # Deriving the two rows for each return class in A4 -/
+/-! # Deriving the two rows for each return class -/
 
 @[expose] public section
 
@@ -34,7 +34,7 @@ def ret (D : Kind) (s : ℤˣ) := match D with
 def forbidden (D : Kind) (r : ℤˣ) := ret D r
 def sign (neg : Bool) (t : ℤˣ) := if neg then -t else t
 
-/-- A4. The two rows for each D correspond to a bare z and to zW. -/
+/-- The two rows for each D correspond to a bare z and to zW. -/
 def mask (D : Kind) (bare neg : Bool) : Mask := match D with
   | A => ⟨!(bare && neg), true, true, !neg, true⟩
   | B => ⟨!bare, !bare, !neg, false, false⟩

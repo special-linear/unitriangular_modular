@@ -7,7 +7,7 @@ import Mathlib.Tactic.Positivity.Basic
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
 
-/-! # Exact rational estimates for the six A4 transitions -/
+/-! # Exact rational estimates for the six continuation transitions -/
 
 @[expose] public section
 
@@ -106,7 +106,7 @@ def tested (m N : ℕ) (i : Fin d) (s t r : ℤˣ) (D : Kind) (bare : Bool) : La
   atom [] ∪ (pieces m N i (ret D s) t (forbidden D r) (mask D bare false) ∪
     pieces m N i (ret D s) (-t) (forbidden D r) (mask D bare true))
 
-/-- Upper endpoints of the six dot products in A4. -/
+/-- Upper endpoints of the six dot products. -/
 def price (D : Kind) (bare : Bool) : ℝ :=
   (match D, bare with
   | A, true => 2595302

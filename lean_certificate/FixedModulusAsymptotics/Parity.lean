@@ -56,7 +56,7 @@ theorem pick (x y z : R) (k : ℕ) :
   exact ⟨0,0,0,Or.inl rfl,Or.inl rfl,Or.inl rfl,by decide,by
     have := forced x; have := forced y; have := forced z; omega⟩
 
-/-- M4.1 in one step of the three parallel scans. In an unchanged phase
+/-- One step of the three parallel scans. In an unchanged phase
 the sum of the three input parities is even, preserving the offset. -/
 theorem parallel {a : R} (ha : a ≠ 0) (he : s.p < e.castSucc)
     (hr : adv a (matrix s.g s.i e.castSucc) = a)
@@ -154,7 +154,7 @@ theorem nonzero (h : s.Bad j X A P) (hx : X s.i ≠ 0) :
     omega
   contradiction
 
-/-- M4.2. The suffix of zeros costs at most three per position in the
+/-- The suffix of zeros costs at most three per position in the
 paired trial. Each single or paired failure forces extra direct savings. -/
 theorem combine (h : s.Bad j X A P) :
     13*s.len j - 338*s.exc j (phase (X s.i)) + 1 ≤ 5*P+3*A := by

@@ -31,8 +31,7 @@ local notation "Z" => ZMod m
 
 
 /-- A row of occupied cells with an external budget for adjacent taps.
-The row is written from left to right, the transpose of the column
-notation in R1–R5. -/
+The row is written from left to right. -/
 inductive Steps : List (ZMod m) → List (ZMod m) → ℕ → Prop
   | refl (xs) : Steps xs xs 0
   | tap (a b : ZMod m) (z : ℤ) : Steps [a,b] [a,b+z*a] z.natAbs

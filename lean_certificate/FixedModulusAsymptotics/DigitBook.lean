@@ -92,7 +92,7 @@ theorem flow (hp : c.Programs) (u : U) (a : R) (i k : J)
 
 end Local
 
-/-- The P5 file packs each pair of profile values into a base-nine
+/-- The profile table packs each pair of profile values into a base-nine
 digit pair. Each arc occupies four base-90 digits. -/
 structure Book where
   loc : Local

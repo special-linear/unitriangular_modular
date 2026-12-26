@@ -108,7 +108,7 @@ theorem balance (σ : State n) (k z : ℕ) :
   rw [← sum_add_distrib,← sum_add_distrib]
   exact sum_congr rfl fun i _ => by split_ifs <;> omega
 
-/-- F3 in a form without the square-root error. Change the thresholds
+/-- Compare inversion counts by changing the thresholds
 on the two sides of the inversion sum one at a time. -/
 theorem Dominates.inversions {π σ : State n} (h : Dominates π σ)
     (hp : Function.Injective π) (hs : Function.Injective σ) : invs π ≤ invs σ := by

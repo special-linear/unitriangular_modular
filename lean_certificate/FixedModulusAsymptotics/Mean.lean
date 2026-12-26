@@ -23,12 +23,12 @@ namespace Radix
 
 open Paths
 
-/-- P5 finite profiles and the twelfth increment. -/
+/-- Radix-19 profiles and the twelfth increment. -/
 theorem profiles : ∃ g : Graph, g.check := by
   exact ⟨_,P5.book.checked P5.labels P5.programs P5.closed P5.estimate⟩
 
-/-- R1–R5. After choosing the block sizes, for each fixed modulus
-the final partial block contributes only an additive constant. -/
+/-- For fixed block sizes and modulus, the final partial block contributes
+only an additive constant. -/
 theorem lift {r : ℝ} (hr : 0 ≤ r) (hd : DigitPrice r) (ε : ℝ) (he : 0 < ε) :
     ∀ᶠ m : ℕ in atTop, ∃ K : ℝ, ∀ᶠ n : ℕ in atTop,
       D n m ≤ D (n-1) m + (r+ε) * Nat.log 19 m * n + K := by

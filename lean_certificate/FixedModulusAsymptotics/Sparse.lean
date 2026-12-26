@@ -60,7 +60,7 @@ theorem flow {u v : ℕ} {x : R} (h : ok u v x = true) :
 def nz (x : R) : ℕ := if x = 0 then 0 else 1
 def image (x : R) := 2*charge 1 x + charge 1 (4*x)
 
-/-- M7.2. The largest mixed price of the image is 8/3, so the
+/-- The largest mixed price of the image is 8/3, so the
 surcharge at a visible site may be taken to be three. -/
 theorem control : ∀ h z r : R, ∃ v : R, v*v = 1 ∧
     let l := r-v*(h+v*r)

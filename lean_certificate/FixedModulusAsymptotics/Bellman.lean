@@ -29,10 +29,9 @@ open Sweep.Three Pending
 open Conflict Pending.Graph
 
 
-/-! Equivalent finite certificate for §6.4. Index by the number of
-singletons before the next D, capped at four. The terminal run uses
-the fourth row. This avoids conditioning on the previous D at the
-start of each run. -/
+/-! Index the continuation prices by the number of singletons before
+the next double, capped at four. The terminal run uses the row for four
+singletons. This avoids conditioning on the previous double. -/
 abbrev Depth := Fin 5
 abbrev Count := Fin 3
 

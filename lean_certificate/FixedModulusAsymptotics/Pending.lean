@@ -1,6 +1,6 @@
 module
 
-public import FixedModulusAsymptotics.ThreeBound
+public import FixedModulusAsymptotics.Three
 import Mathlib.Topology.Order.LiminfLimsup
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FieldSimp
@@ -25,7 +25,7 @@ open Finset
 set_option maxHeartbeats 1000000
 
 
-/-! The weighted list estimate of §5.2. Sites are indexed by the
+/-! Weighted estimate for the pending list. Sites are indexed by the
 number of sites remaining, including the current one. -/
 
 def a : ℚ := 7/18

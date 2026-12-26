@@ -71,7 +71,7 @@ theorem final_step (h : RunData n) (u : ℚ) (hu : beta*u ≤ w*(4/27*h.starts))
   norm_num [w,beta,a,b,c,terminal] at hh ⊢
   linarith [h.final.2]
 
-/-- All terminal choices in §5.1. The entry records whether a pending
+/-- Each terminal choice records whether a pending
 partner is present, whether it abuts J and whether J and D are visible. -/
 def sends (pending adjacent j d : Bool) : ℚ :=
   if d || (adjacent && j) then 0 else if pending || j then 1 else 0

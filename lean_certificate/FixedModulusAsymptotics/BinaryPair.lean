@@ -75,7 +75,7 @@ theorem pair (hj : r.succ < j) (hg : Head g r.succ k) (ht : Tail j.val g)
   intro b hc'
   exact (hh _ (hcost b hc')).weaken (by omega)
 
-/-- A cheap direct deletion or a paired deletion supplied by B3–B6. -/
+/-- Choose a direct deletion or a paired deletion using binary masks. -/
 theorem mask_move (hj : r.succ < j) (hg : Head g r.succ k) (ht : Tail j.val g)
     (hi : i ∈ s) (hir : i < r.castSucc) (hk : r.val+2 ≤ i.val+k)
     (hp : r.succ ≤ c) (hc : c < j) (h : Can g r.succ c j i)

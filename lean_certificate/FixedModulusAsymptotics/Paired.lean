@@ -20,7 +20,7 @@ namespace Paired
 
 variable {d m : ℕ}
 
-/-- Provisional and correction factors in E5. Working with units allows the
+/-- Provisional and correction factors for paired deletion. Working with units allows the
 same calculation over all composite moduli. -/
 def provisional (a : Fin (d+1) → (ZMod m)ˣ) : SquareMatrix d m :=
   Matrix.of fun j i => if j ≤ i then (a j : ZMod m) * (↑((a i)⁻¹) : ZMod m) else 0
@@ -72,7 +72,7 @@ theorem row (i : Fin (d+1)) :
   ext
   simp
 
-/-- The suffix form of (E) after the pivot coefficient was solved. -/
+/-- Express the updated row using suffix sums after solving for the pivot coefficient. -/
 theorem phase (i : Fin (d+1)) (h : ∑ j, r j * v j = 0) :
     (Matrix.vecMul r (correction a v * provisional a)) i =
       r i + (-(∑ j ∈ Ici i, r j * v j)) * (↑((a i)⁻¹) : ZMod m) := by

@@ -9,7 +9,7 @@ import Mathlib.Tactic.Positivity.Basic
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
 
-/-! # Realizing the P1 interface schedules as matrix words -/
+/-! # Realizing interface schedules as matrix words -/
 
 @[expose] public section
 
@@ -90,7 +90,7 @@ private theorem unit_tap {x z : ZMod m} (hx : EitherSign (u*x) a)
   · exact ⟨-1,rfl,by simp [hx]⟩
   · exact ⟨1,rfl,by simpa using hx⟩
 
-/-- P1. Insert the taps at their input visits. The induction also allows the
+/-- Insert the taps at their input visits. The induction also allows the
 new edge to have been used already, as recorded by its current value. -/
 theorem insert (e : Fin d) (hr : r.val ≤ e.val) (hu : IsUnit u)
     (h : Plan r v u e.val g S n)

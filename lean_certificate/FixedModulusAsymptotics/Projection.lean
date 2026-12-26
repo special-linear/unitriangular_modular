@@ -42,7 +42,7 @@ def reward (w x y : Track.Vec 7 α) := 6*hit (dot w) x y + 7*matching (dot w) x 
 
 /-- Each successive pair of nonzero tracked columns earns the same
 average credit. A proportional pair is paid for by a reset, and an
-independent pair by the repeat saving of M7.1. -/
+independent pair by the saving from a repeated magnitude. -/
 theorem edge {x y : Track.Vec 7 α} (hx : x ≠ 0) (hy : y ≠ 0) :
     12*Fintype.card (Track.Vec 7 α) ≤ 7 * ∑ w, reward w x y := by
   classical

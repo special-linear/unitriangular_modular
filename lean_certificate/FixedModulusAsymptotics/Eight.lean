@@ -62,7 +62,7 @@ def carrier (c : ℕ) (a : R) := if odd a = 0 then 2 else c
 def credit (a : R) := if odd a = 0 then 20 else 0
 def P (l : List R) := (l.map (fun x => 10 + 2*odd x)).sum
 
-/-- M8.2, including the switch at the last odd position. -/
+/-- Local carrier choices modulo eight, including the switch at the last odd position. -/
 theorem local_choice : ∀ a h z r : R, a = 1 ∨ a = -1 → ∃ b v : R,
     (b = 1 ∨ b = -1) ∧ b*b = 1 ∧
     let H := h+v*r

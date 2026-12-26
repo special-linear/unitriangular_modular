@@ -122,7 +122,7 @@ theorem baseline {l u v : List (Form V)} (hu : nulls u = ⊥) (hv : nulls v = �
   rw [score_append,score_append]
   omega
 
-/-- B4, with both choices of exceptional subspace. -/
+/-- Choose the colors for either exceptional subspace. -/
 theorem prepare [Finite V] {l u v p q : List (Form V)} (hu : nulls u = ⊥) (hv : nulls v = ⊥)
     {r : ℕ} (hr : r + finrank F (nulls l) ≤ finrank F V)
     {x y : V} (hp : ∀ f ∈ p, f x ≠ 0) (hq : ∀ f ∈ q, f y ≠ 0) :

@@ -1,4 +1,4 @@
-"""Reproduce the P4 witnesses using Python 3 and NumPy.
+"""Reproduce the finite path witnesses using Python 3 and NumPy.
 
 Only the checker in Certificate.lean is trusted with the mathematical conditions.
 The files contain a flat list of natural numbers in the order used by its readers.
@@ -53,7 +53,7 @@ def schedules(m, lists, cap):
 
 
 def frontier(T, a, b):
-    """Fold the P4 potential into the profile. Keep only undominated bounds."""
+    """Fold the path potential into the profile. Keep only undominated bounds."""
     _, u, d, _ = T.shape
     rows = [np.zeros((u, d), int)]
     if u == 1:
@@ -125,7 +125,7 @@ def generate(m, family, cap, units, a, b):
             emit(row)
     for f in F:
         emit(f.flat)
-    # P4 edge inequalities. The correction charges sum to at most b.
+    # The correction charges on each edge sum to at most b.
     for f in F:
         row = []
         for g in (T + f[:, None, :]).min(axis=3):

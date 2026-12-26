@@ -67,7 +67,7 @@ theorem Tree.sum (h : Tree m n k b B K ε menu i x) (hK : 0 ≤ K)
     linarith [mul_nonneg (sub_nonneg.mpr hd') hK,
       mul_nonneg (sub_nonneg.mpr hd') (mul_nonneg he (Nat.cast_nonneg n))]
 
-/-- E4. Telescope the adjusted charges, then absorb the cleanup by
+/-- Telescope the adjusted charges, then absorb the cleanup by
 selecting the minimum length before fixing the prefix and constants. -/
 theorem Available.upper (h : Available m menu) (hr : 0 ≤ r) (ha : Affordable menu r) :
     upperCoefficient m ≤ r / 2 := by

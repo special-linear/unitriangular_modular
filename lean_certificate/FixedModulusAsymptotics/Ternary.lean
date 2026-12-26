@@ -5,7 +5,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 
 /-!
-# Ternary note, §6.3–4
+# Rational continuation costs for ternary runs
 
 The state order is 0e, 0p, 0h, 1e, 1p, 2e, 2p followed by the adjacent
 copies. The maximum over permitted rows is outside the current expectation.

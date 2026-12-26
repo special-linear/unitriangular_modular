@@ -26,7 +26,7 @@ def Deletions (m : ℕ) (rate : ℝ) : Prop :=
 
 variable {m : ℕ} {r : ℝ}
 
-/-- G3. Telescope the variable batch sizes, absorbing the bounded square
+/-- Telescope the variable batch sizes, absorbing the bounded square
 of a batch size and the bounded terminal costs into a linear term. -/
 theorem Deletions.quadratic (h : Deletions m r) (hr : 0 ≤ r) :
     ∃ B : ℝ, ∀ n : ℕ, 1 ≤ n → D n m ≤ r / 2 * (n : ℝ)^2 + B * n := by
@@ -68,14 +68,14 @@ theorem Deletions.upper (h : Deletions m r) (hr : 0 ≤ r) :
   rw [div_le_iff₀ (by positivity)]
   exact (hB n hn).trans_eq (by field_simp)
 
-/-- E4 after the prefix and batch sizes have been chosen. -/
+/-- Pass to the limiting bound after choosing the prefix and batch sizes. -/
 theorem upper_of_batches (hr : 0 ≤ r)
     (h : ∀ ε : ℝ, 0 < ε → Deletions m (r + ε)) : upperCoefficient m ≤ r / 2 := by
   by_contra! hlt
   have hh := (h (upperCoefficient m - r/2) (by linarith)).upper (by linarith)
   linarith
 
-/-- R6. Remove the errors in n first, then the error in the rate as m grows. -/
+/-- Remove the errors in n first, then the error in the rate as m grows. -/
 theorem upper_of_lift (hr : 0 ≤ r)
     (h : ∀ ε : ℝ, 0 < ε → ∀ᶠ m : ℕ in atTop, Deletions m ((r + ε) * Real.log m)) :
     limsup (fun m : ℕ => upperCoefficient m / Real.log m) atTop ≤ r / 2 := by

@@ -28,9 +28,8 @@ set_option maxHeartbeats 1000000
 open Sweep.Three Pending
 
 
-/-! The pending tests in §§3–4. A column is indexed by the physical
-tail position. The propagated coefficient is the negative of F in (5).
-The extra tests for earlier vertices carry no scalar phase. -/
+/-! Pending conflict tests use the physical tail position as the column
+index. The extra tests for earlier vertices carry no scalar phase. -/
 
 abbrev Col := ℕ → R
 abbrev Columns := ℕ → Col

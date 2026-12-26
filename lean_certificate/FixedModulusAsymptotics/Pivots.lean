@@ -88,7 +88,7 @@ theorem average2 {K : Space V} {f : Form V} {z : V} (hz : z ∈ K) (hf : f z = 1
     omega
 
 
-/-- B5. With two admissible choices the average on all other forms
+/-- With two admissible choices the average on all other forms
 cannot decrease. Each free position earns two additional hits. -/
 theorem fill {K : Space V} {u v : List (Form V)} (h : Aligned K u v)
     {p : List (Form V)} (hk : K ≤ nulls p) {x y : V} (hp : hits p x y)

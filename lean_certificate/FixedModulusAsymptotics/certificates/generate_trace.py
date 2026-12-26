@@ -1,8 +1,8 @@
-"""Regenerate the W8 and W9 witnesses from Appendix A.1.
+"""Regenerate the norm and grid certificates for the weighted trace bounds.
 
 Only the last pair of rounded solves is needed for each initial norm.
-Rows in W8 are ordered by size and then lexicographically by permutation.
-The W9 rows are t, w and f in units of 10^-14. Lean checks the inequalities
+Rows of the norm certificate are ordered by size and then lexicographically by permutation.
+The grid rows are t, w and f in units of 10^-14. Lean checks the inequalities
 on the proposed values, independently of the search and rounding here.
 """
 
@@ -57,7 +57,7 @@ def mat(n, Z, Y):
 
 
 def seed(n, Z, Y, output):
-    """Generate the W8 pair by alternating triangular solves."""
+    """Generate the witness vectors by alternating triangular solves."""
     scale, di, R, S = mat(n, Z, Y)
     N = len(di)
 
@@ -111,7 +111,7 @@ def first(lo, hi, ok):
 
 
 def scalar(par, seed):
-    """Construct the W9 table and check the constant tail continuation."""
+    """Construct the grid and check the constant tail continuation."""
     m, Z, Y, H, rn, rd, L = par
     B = H * (G // 100)
     C = ratio(G, G - Y * B // 1000)
@@ -126,7 +126,7 @@ def scalar(par, seed):
     g = [0]
 
     def trial(n, T, tail=False):
-        """Check the proposed price using the scalar recurrence (Q)."""
+        """Check the proposed price using the scalar recurrence."""
         q = 0
         h = ratio(s, rn * max(1, T) // rd)
         for i in range(n):

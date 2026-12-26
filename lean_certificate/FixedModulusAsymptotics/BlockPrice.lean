@@ -90,8 +90,9 @@ theorem gain_mean (h : Tiles Z j l r b a first) (hf : iid F G Z r) :
     rw [he,he,he,hd hu,ih hf.tail.tail,gain_single hf,gain_single hf.tail]
     simp only [List.length_cons,Nat.cast_succ]; ring
 
-/-- Block cost of DP over independent projections. The admissible direct
-words may be chosen for any incoming normalized column. -/
+/-- Expected block cost of a direct sweep followed by a paired sweep
+under independent projections. The direct word can be chosen for any
+incoming normalized column. -/
 theorem DP (h : Tiles Z j l r b a first) (hb : Tri B) (hf : iid F G Z r) :
     ∃ price : Ω → ℚ,
       (∀ w u U, Above U j → Finished (F w) (G w) B j u U l r.length (price w)) ∧

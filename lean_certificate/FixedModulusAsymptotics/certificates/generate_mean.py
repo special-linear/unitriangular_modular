@@ -1,7 +1,7 @@
-"""Reproduce the two P5 witnesses with Python 3 and NumPy.
+"""Reproduce the two radix-19 witnesses with Python 3 and NumPy.
 
-The local cost search is shared with P4. Lean independently checks the
-tap programs, rotated transitions and twelfth increment.
+The local cost search uses generate.py. Lean independently checks the tap
+programs, rotated transitions and twelfth increment.
 """
 
 from itertools import permutations

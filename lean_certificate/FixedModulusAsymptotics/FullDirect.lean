@@ -114,8 +114,9 @@ theorem direct {u : Col} (h : Chain.Direct f B i u U l o y Y P)
     push_cast; linarith
 
 
-/-- A sequence of DP blocks. Each block accepts every admissible incoming
-column. Its charge includes the direct savings and the token potential. -/
+/-- Blocks for a direct sweep followed by a paired sweep. Each block
+accepts every admissible incoming column. Its charge includes the direct
+savings and the token potential. -/
 inductive Requests (f e : Read) (B : Columns) (L : ℕ) : ℕ → ℕ → List Col → ℚ → Prop where
   | nil (i : ℕ) : Requests f e B L i 0 [] 0
   | push {i N : ℕ} {l o : List Col} {b : ℕ} {u v : ℚ} (hl : l.length ≤ L)

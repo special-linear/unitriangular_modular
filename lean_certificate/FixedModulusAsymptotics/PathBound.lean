@@ -8,7 +8,7 @@ import Mathlib.Tactic.Positivity.Basic
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
 
-/-! # Row deletion and the quadratic bound from P4 -/
+/-! # Row deletion and the quadratic bound on diameter -/
 
 @[expose] public section
 

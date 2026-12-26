@@ -38,7 +38,7 @@ variable [Fact (Nat.Prime m)]
 def tap (u b x : (ZMod m)) := mag ((b-x)/u) + mag (b/u)
 def norm (b r : (ZMod m)) (x w : Vec m α) := b⁻¹ • (x + (b-r) • w)
 
-/-- E2. The state w is the preceding provisional column divided by
+/-- The state w is the preceding provisional column divided by
 its carrier u. The last two indices count taps and surviving support. -/
 inductive Pass (f : Vec m α → (ZMod m)) : (ZMod m) → Vec m α → List (Vec m α) → ℕ → ℕ → Prop
   | nil {u w} : Pass f u w [] 0 0

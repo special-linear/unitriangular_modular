@@ -31,7 +31,7 @@ local notation "I" => Fin (d+1)
 local notation "G" => Unitriangular d 5
 local notation "M" => (1 : SquareMatrix d 5)
 
-/-- In E6 the provisional value is exactly v. The correction part of
+/-- The provisional value is exactly v. The correction part of
 the column word is therefore empty. The parameter a is the inverse
 of the next provisional value. -/
 theorem grow (g V : G) (p : I) (e : Fin d) (Y x : I → R) (a v : R) (n : ℕ)

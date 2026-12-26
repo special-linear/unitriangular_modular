@@ -1,6 +1,7 @@
 module
 
 public import FixedModulusAsymptotics.Cycle
+import FixedModulusAsymptotics.Finish
 import Mathlib.Topology.Order.LiminfLimsup
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FieldSimp

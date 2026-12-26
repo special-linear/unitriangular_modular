@@ -57,8 +57,8 @@ theorem flow {u v : ℕ} {x : R} (h : ok u v x = true) :
   have hh := replay_sound (m := 4) (y := x.val) (by decide) h
   rwa [ZMod.natCast_zmod_val] at hh
 
-/- The three phases are the zero suffix, the middle interval (2) and the
-odd interval (1). The order is that of a right-to-left scan. -/
+/- The three phases are the zero suffix, the middle interval and the
+odd interval, in order from right to left. -/
 def bit (a : R) : ℕ := a.val%2
 def phase (a : R) : R := if bit a = 1 then 1 else a
 def adv (a r : R) : R := if a = 1 then 1 else if r = 0 then a else phase r

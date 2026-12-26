@@ -7,7 +7,7 @@ import Mathlib.Tactic.Positivity.Basic
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
 
-/-! # Signed continuation classes and the seven columns of the A4 table -/
+/-! # Signed continuation classes and their bounds -/
 
 @[expose] public section
 

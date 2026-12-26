@@ -24,7 +24,7 @@ variable {d m : ℕ}
 
 
 /-!
-## A finite certificate for P4
+## A finite certificate for path costs
 
 Each row of the table gives simultaneous upper bounds on suffix costs, one
 per scale and input interface. It incorporates the potential directly into

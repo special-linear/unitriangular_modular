@@ -7,7 +7,7 @@ import Mathlib.Tactic.Positivity.Basic
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
 
-/-! # The six additional local exclusions in A2 -/
+/-! # Six additional local exclusions for shortest words -/
 
 @[expose] public section
 

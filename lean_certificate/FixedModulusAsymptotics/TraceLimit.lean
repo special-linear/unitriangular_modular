@@ -26,11 +26,11 @@ open scoped Topology
 set_option maxHeartbeats 1500000
 
 
-/-- The nonzero syllable polynomial in W2, evaluated at a lower endpoint. -/
+/-- The nonzero syllable polynomial, evaluated at a lower endpoint. -/
 noncomputable def lee (m : ℕ) (t : ℝ) :=
   ∑ j ∈ Finset.range (m-1), t ^ (min (j+1) (m-(j+1)))
 
-/-- W2 with the factorial, norm and missing-swap factors collected into
+/-- Collect the factorial, norm and missing-swap factors into
 n^(K n). Any fixed K gives a negligible term in the normalized logarithm. -/
 def TraceBound (m : ℕ) (z y t : ℝ) : Prop :=
   ∃ K : ℕ, ∀ᶠ n : ℕ in atTop,
@@ -67,7 +67,7 @@ theorem limit {m : ℕ} {z y t : ℝ} (hm : 2 ≤ m)
 noncomputable def partialLog (x : ℝ) :=
   ∑ i ∈ Finset.range 12, x ^ (2*i+1) / (2*(i : ℝ)+1)
 
-/-- The atanh expansion from Appendix A on the interval [1,2]. -/
+/-- The atanh expansion on the interval [1,2]. -/
 private theorem bracket {x : ℝ} (hx : 1 ≤ x) :
     let t := (x-1)/(x+1)
     2*partialLog t ≤ Real.log x ∧

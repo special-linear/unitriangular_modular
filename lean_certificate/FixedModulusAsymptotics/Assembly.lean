@@ -161,8 +161,9 @@ theorem rowCost [NeZero m] (W : Book b) {r K : ℝ} {h : ℕ} (g : ℕ) (hr : 0 
 
 
 
-/-- R6 in epsilon form. Fix h first, then b, then let the number of
-digits grow. The final partial group is padded to the next multiple of h. -/
+/-- For a given error tolerance, fix the group size h and then the block
+width b before letting the number of digits grow. Pad the final partial
+group to the next multiple of h. -/
 theorem eventual_cost {r : ℝ} (hr : 0 ≤ r) (hd : DigitPrice r)
     (ε : ℝ) (he : 0 < ε) :
     ∀ᶠ m : ℕ in atTop, LineCost m ((r+ε)*Nat.log 19 m) := by

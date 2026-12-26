@@ -17,7 +17,7 @@ set_option autoImplicit false
 
 namespace Prices
 
-/-- B1–B6. The four options are the critical cut, the direct sweep, the
+/-- The four options are the critical cut, the direct sweep, the
 zero mask and the best of the three masks. T is twice the cut plus its
 cross rank, H the total offset weight. Endpoint errors go into K. -/
 def binary : Menu := fun n P =>
@@ -39,21 +39,7 @@ theorem binary_price : Affordable binary (373/200) := by
   have : 2*b+3*e ≤ 7*w/3 := by linarith
   exact ⟨2,_,hp,by decide,by norm_num; linarith⟩
 
-/-- M3.1–3.3, retaining the residual support after the direct sweep. -/
-def field3 : Menu := fun n P =>
-  ∃ T D : ℝ, P 1 (2*n-2*T/3) ∧ P 2 (3*n+2*T/3-D/9) ∧
-    P 3 (5*n-2*T/3+2/3*(T/3+2*D/3))
-
-theorem field3_price : Affordable field3 (291/176) := by
-  rintro n P hn ⟨T,D,hs,hp,hsp⟩
-  by_cases h : 2*n-2*T/3 ≤ 291*n/176
-  · exact ⟨1,_,hs,le_rfl,by norm_num; linarith⟩
-  by_cases h' : 3*n+2*T/3-D/9 ≤ 291*n/88
-  · exact ⟨2,_,hp,by decide,by norm_num; linarith⟩
-  exact ⟨3,_,hsp,by decide,by norm_num; linarith⟩
-
-/-- Sections 5–7 of the ternary note. The prices already include
-16/125 times the loss of doubles. -/
+/-- Both sweep prices include 16/125 times the net loss of doubles. -/
 def tokens : Menu := fun n P =>
   ∃ R d : ℝ, 0 ≤ d ∧ P 2 (3*n+437/1125*R+5324/10125*d) ∧
     P 3 (5*n-992/3125*R-431/1000*d)
@@ -64,7 +50,7 @@ theorem token_price : Affordable tokens (81409/50631) := by
   · exact ⟨2,_,hp,by decide,by norm_num; linarith⟩
   exact ⟨3,_,hdp,by decide,by norm_num; linarith⟩
 
-/-- M4.1–2. Work from right to left with the gains X,Y,Z.
+/-- Work from right to left with the gains X,Y,Z.
 All bounds use the ideal prices, with a bounded endpoint allowance. -/
 def intervals : Menu := fun n P =>
   P 1 (2*n-n/26) ∨ ∃ s u v a b X Y Z : ℝ,
@@ -80,7 +66,7 @@ theorem interval_price : Affordable intervals (51/26) := by
   have : n+2*(n/26) ≤ X+Y+Z+v-a-b := by linarith only [he,hv,ha,hab,hz,h]
   exact ⟨2,_,hp,by decide,by norm_num; linarith⟩
 
-/-- M5. Charge one quarter per remaining support position. The mean direct
+/-- Charge one quarter per remaining support position. The mean direct
 price and the mean support loss are for the same random choice, so the
 mean adjusted cost includes both savings. -/
 def field5 : Menu := fun n P =>
@@ -93,7 +79,7 @@ theorem field5_price : Affordable field5 (67/36) := by
   · exact ⟨1,_,hs,le_rfl,by norm_num; linarith⟩
   exact ⟨2,_,hp,by decide,by norm_num; linarith⟩
 
-/-- M6.1–3. W counts product windows in expectation. -/
+/-- W is the expected number of product windows. -/
 def parity : Menu := fun n P =>
   ∃ F W B s : ℝ, B ≤ n-W ∧ 3*W/4 ≤ s ∧
     P 1 (2*n+F/2-(2*F-n)/4+W/8) ∧ P 2 (5*n+B-s/2)
@@ -104,7 +90,7 @@ theorem parity_price : Affordable parity (123/52) := by
   · exact ⟨1,_,hs,le_rfl,by norm_num; linarith⟩
   exact ⟨2,_,hp,by decide,by norm_num; linarith⟩
 
-/-- M7.1–3. Use a potential of 60 per remaining support position.
+/-- Use a potential of 60 per remaining support position.
 In the last branch its expected decrease exceeds n. -/
 def field7 : Menu := fun n P =>
   ∃ T D : ℝ, P 2 (11*n/3+10*T/3) ∧ P 1 (2*n-6*D/49) ∧

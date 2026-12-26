@@ -1,7 +1,7 @@
 # Unitriangular modular diameter
 
-This Lake package has three libraries for *Unitriangular modular diameter* and
-the accompanying notes.
+This Lake package formalizes results from *Diameters of unitriangular groups over residue class rings*
+and further bounds on the asymptotic diameter.
 
 - Import [`UnitriangularModularDiameter`](UnitriangularModularDiameter.lean) for
   the introduction through §2.1.
@@ -10,8 +10,9 @@ the accompanying notes.
   two-color normal form from `UnitriangularModularDiameter.Selectors`.
   Its theorems are in `UnitriangularModularDiameter.FixedModulus`.
 - Import [`FixedModulusAsymptotics`](FixedModulusAsymptotics.lean) for the
-  coefficient bounds in the two notes. It shares the definitions and namespace
-  of `FixedModulusDiameter`. Both earlier libraries build independently.
+  bounds on the leading coefficients cₘ and Cₘ. It shares the definitions
+  and namespace of `FixedModulusDiameter`. Both earlier libraries build
+  independently.
 
 | Paper | Lean module |
 | --- | --- |
@@ -37,21 +38,21 @@ Elan selects the version in `lean-toolchain`, and Lake uses the revisions in
 
 ## Coefficient bounds and proof status
 
-The theorem names follow the index in `unitriangular-diameter-asymptotics.md`.
+The names `L` and `U` with a numerical suffix denote lower and upper
+bounds for that modulus. `LG`, `UB` and `UG` are general bounds.
 
 - [Lower](FixedModulusAsymptotics/Lower.lean) states LG with the exact constant
   317/50, plus L2 and L4–L10. L4 transfers L2 by reduction modulo 2. The
   eight-place decimals are exact fractions with denominator 10⁸.
 - [Upper](FixedModulusAsymptotics/Upper.lean) states U2–U17, U19, U23 and UG.
   In UG the outer limit superior varies the modulus. UB is an alias for the
-  proved theorem `proposition3_limsup`. `U3_ternary` proves
-  the sharper bound C₃ ≤ 81409/101262 from `ternary-diameter.md`.
+  proved theorem `proposition3_limsup`. U3 gives C₃ ≤ 81409/101262
+  and U6 gives C₆ ≤ 123/104.
 
-The index entries obtained by evaluating LG have no separate declarations.
-L3 uses its universal lower bound 1/2. L11–L17, L19 and L23 use its
-logarithmic term.
+Specializing LG gives c₃ ≥ 1/2. Its logarithmic term supplies the lower
+bounds for moduli 11–17, 19 and 23.
 
-All 30 public bound names, including UB, are independent of `sorry`.
+All 29 public bound names, including UB, are independent of `sorry`.
 
 - LG uses the local exclusions in [Exclusions](FixedModulusAsymptotics/Exclusions.lean)
   and the rational certificate proved in [Closure](FixedModulusAsymptotics/Closure.lean).
@@ -59,10 +60,7 @@ All 30 public bound names, including UB, are independent of `sorry`.
   and [Pivots](FixedModulusAsymptotics/Pivots.lean) for the three masks.
   [BinaryMove](FixedModulusAsymptotics/BinaryMove.lean) proves the deletion
   bound at that cut, including truncated rows.
-- U3 uses [ThreeScan](FixedModulusAsymptotics/ThreeScan.lean) for the good
-  pairs in M3.2 and [ThreePlan](FixedModulusAsymptotics/ThreePlan.lean)
-  for the projection and support estimates.
-- `U3_ternary` uses [Play](FixedModulusAsymptotics/Play.lean) for the paired
+- U3 uses [Play](FixedModulusAsymptotics/Play.lean) for the paired
   block estimate and [BlockPrice](FixedModulusAsymptotics/BlockPrice.lean)
   for a direct sweep followed by a paired sweep. [Restart](FixedModulusAsymptotics/Restart.lean)
   treats the last visible site. [Cleanup](FixedModulusAsymptotics/Cleanup.lean)
@@ -78,7 +76,7 @@ All 30 public bound names, including UB, are independent of `sorry`.
 - U6 and U8 use the two-coordinate averages in [Mix](FixedModulusAsymptotics/Mix.lean)
   and the paired sweeps in [Offer](FixedModulusAsymptotics/Offer.lean).
   [Finish](FixedModulusAsymptotics/Finish.lean) sums the costs and removes
-  the boundary error. U6 passes through the stronger bound 123/104.
+  the boundary error.
 - U7 uses [Credit](FixedModulusAsymptotics/Credit.lean) for the projection
   average, [Act](FixedModulusAsymptotics/Act.lean) for the support after a
   direct sweep and [SevenBound](FixedModulusAsymptotics/SevenBound.lean)
@@ -105,12 +103,12 @@ All 30 public bound names, including UB, are independent of `sorry`.
   is in [Bridge](FixedModulusAsymptotics/Bridge.lean). The operator bounds
   are in [Simultaneous](FixedModulusAsymptotics/Simultaneous.lean) and
   [TailTests](FixedModulusAsymptotics/TailTests.lean). Lean checks the
-  seven W8 and W9 certificates with `native_decide`. To regenerate the
-  witnesses, run [generate_trace.py](FixedModulusAsymptotics/certificates/generate_trace.py)
+  norm and grid certificates for seven moduli with `native_decide`.
+  To regenerate the witnesses, run [generate_trace.py](FixedModulusAsymptotics/certificates/generate_trace.py)
   with Python 3.
 
 To check dependencies, import `FixedModulusAsymptotics` and use, for example,
-`#print axioms UnitriangularModularDiameter.FixedModulus.U3_ternary`.
+`#print axioms UnitriangularModularDiameter.FixedModulus.U3`.
 
 ## Proofs in §3
 
@@ -128,7 +126,7 @@ To check dependencies, import `FixedModulusAsymptotics` and use, for example,
   separates the three return cases, and [Counting](FixedModulusDiameter/Counting.lean)
   proves the simultaneous estimates by induction on the allowed length.
 
-## Translation notes
+## Translation conventions
 
 - Matrices have size `d + 1` and colors have type `Fin d`. Lean index `i`
   corresponds to paper index `i + 1`. The group uses Mathlib's general linear

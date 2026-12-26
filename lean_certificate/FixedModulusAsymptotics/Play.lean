@@ -165,7 +165,7 @@ theorem priceFloor {f : Read} {t : ℚ} (h : Closed f B i l n t)
   norm_num [beta] at he ⊢
   linarith [Nat.cast_nonneg (α := ℚ) k,show (m:ℚ) ≤ n by exact_mod_cast hh]
 
-/-- Cost of P on a block. All outputs have at most one nominal
+/-- Cost of a paired sweep on one block. All outputs have at most one nominal
 direction per input token, even before restriction or rank cleanup. -/
 theorem Tiles.price (B : Columns) (h : Tiles Z j l r d a k)
     (hr : Fresh (draw F Z) r (fun _ => none)) :

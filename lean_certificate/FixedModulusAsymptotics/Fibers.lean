@@ -138,7 +138,7 @@ theorem many (h : p ∣ m) (w : G → Word d) (hw : ∀ g, (w g).eval m = g) :
     _ ≤ _ := Nat.mul_le_mul_left _ hb
     _ = _ := by rw [pow_add]; ring
 
-/-- F2–F3 with a uniform polynomial-in-n factor per position.
+/-- The pivot count incurs a uniform polynomial factor per position.
 The ratio z/y for all seven rows lies between 1 and 2^8. -/
 theorem selected (h : p ∣ m) (hd : m ≤ d+1) (w : G → Word d)
     (hw : ∀ g, (w g).eval m = g) (L : ℕ) (hl : ∀ g, (w g).length ≤ L)

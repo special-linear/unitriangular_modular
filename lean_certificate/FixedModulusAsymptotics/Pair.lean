@@ -22,7 +22,7 @@ abbrev Pair := R × R
 
 def mag (a : R) := min a.val (9-a.val)
 
-/-- M89.2. The two base-five programs, with the input visit shared by them. -/
+/-- The two base-five programs share the input visit. -/
 def single (x : ℕ) : ℕ × ℕ := match x with
   | 0 => (2,47)
   | 1 => (1,22)

@@ -28,7 +28,7 @@ noncomputable section
 set_option maxHeartbeats 600000
 
 
-/-- Scaling data for W5–W7. Here base is r/(zC). -/
+/-- Scaling data for the operator norm estimates. Here base is r/(zC). -/
 structure Scale where
   p : Data
   C : ℝ

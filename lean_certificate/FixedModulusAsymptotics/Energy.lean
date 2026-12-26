@@ -19,7 +19,7 @@ set_option autoImplicit false
 
 namespace Traces
 
-/-- Scalar form of the arrow estimate (S). The spare part of each
+/-- Scalar form of the arrow estimate. The spare part of each
 diagonal bound pays for the mixed term in its row. -/
 theorem arrow {ι : Type} (s : Finset ι) (w a b : ι → ℝ) (W x : ℝ)
     (hw : ∀ i ∈ s, w i < W)
@@ -36,7 +36,7 @@ theorem arrow {ι : Type} (s : Finset ι) (w a b : ι → ℝ) (W x : ℝ)
   rw [sum_add_distrib (f := fun i => W * a i ^ 2),← mul_sum,← sum_mul] at he
   linarith [mul_le_mul_of_nonneg_right ht (sq_nonneg x)]
 
-/-- W6, one step of (Q), with upward rounding of the certificate q. -/
+/-- One step of the energy recurrence with upward rounding of q. -/
 theorem step {E u x f r t h q q' : ℝ}
     (hE : 0 ≤ E) (hu : u^2 ≤ q*E) (hq : 0 ≤ q)
     (hd : let v := f^2 * (r^2*q+t^2)
@@ -69,7 +69,7 @@ theorem step {E u x f r t h q q' : ℝ}
   rw [div_mul_eq_mul_div,le_div_iff₀ hd]
   linarith
 
-/-- W6. The triangular recurrence is a contraction after the test succeeds. -/
+/-- The triangular recurrence is a contraction after the test succeeds. -/
 theorem energy (n : ℕ) (u x f t h q : ℕ → ℝ) (r : ℝ)
     (hu : u 0 = 0) (hq : ∀ i, 0 ≤ q i)
     (recurrence : ∀ i < n, u (i+1) = f i * (r*u i+t i*x i))
@@ -90,7 +90,7 @@ theorem energy (n : ℕ) (u x f t h q : ℕ → ℝ) (r : ℝ)
     rw [he,recurrence k hk]
     exact step ha hb (hq k) (test k hk)
 
-/-- W7. A middle step sends [0,Q*] back into the same interval. -/
+/-- A middle step sends [0,Q*] back into the same interval. -/
 theorem middle {r t s q : ℝ} (hr : 0 < r) (hr' : r < 1)
     (ht : 0 < t) (hs : 0 ≤ s) (h : s*t ≤ r*(1-r))
     (hq : q ≤ t^2/(r*(1-r))) :

@@ -3,7 +3,7 @@ module
 public meta import FixedModulusAsymptotics.Certificate
 public import FixedModulusAsymptotics.Certificate
 
-/-! # P4. Checked witnesses for the ten finite path estimates
+/-! # Checked witnesses for the ten finite path estimates
 
 Each file supplies the local schedules and the potential bounds. The native
 evaluator is used only for the closed Boolean checks.

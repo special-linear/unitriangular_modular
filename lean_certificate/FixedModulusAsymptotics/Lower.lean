@@ -11,8 +11,7 @@ import Mathlib.Tactic.FieldSimp
 /-!
 # Lower bounds for cₘ
 
-The identifiers follow the theorem index in `unitriangular-diameter-asymptotics.md`.
-As in Appendix A, the eight-place decimals are exact multiples of 10⁻⁸.
+The eight-place decimals are exact multiples of 10⁻⁸.
 -/
 
 @[expose] public section
@@ -21,7 +20,7 @@ namespace UnitriangularModularDiameter.FixedModulus
 
 set_option autoImplicit false
 
-/-- The general bound (§§2–3, F2 and A5). The logarithmic term uses 6.34. -/
+/-- The general lower bound uses the exact logarithmic base 317/50. -/
 theorem LG {m : ℕ} (hm : 2 ≤ m) :
     max (1 / 2) (Real.log m / (2 * Real.log (317 / 50))) ≤ lowerCoefficient m := by
   refine max_le ((le_max_left _ _).trans (lowerCoefficient_ge hm)) ?_
@@ -42,18 +41,18 @@ open Traces
 
 set_option maxHeartbeats 2500000
 
-/-- The binary weighted trace bound (§4, W10). -/
+/-- The binary weighted trace bound. -/
 theorem L2 : (50364627 : ℝ) / 10 ^ 8 ≤ lowerCoefficient 2 := by
   have hw := estimate (t := 6036217303/10^12) .row2 (by norm_num) (by norm_num)
     (by norm_num [lee,Finset.sum_range_succ])
   refine certify 7 7 ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ hw <;>
     norm_num [partialLog, Finset.sum_range_succ]
 
-/-- The binary bound transferred by reduction modulo 2 (§1, G1). -/
+/-- The binary bound transferred by reduction modulo 2. -/
 theorem L4 : (50364627 : ℝ) / 10 ^ 8 ≤ lowerCoefficient 4 := by
   exact L2.trans (lowerCoefficient_dvd (by decide) (by decide) (by decide))
 
-/-! ## Weighted trace bounds (§4, W10) -/
+/-! ## Weighted trace bounds -/
 
 theorem L5 : (52541441 : ℝ) / 10 ^ 8 ≤ lowerCoefficient 5 := by
   have hw := estimate (t := 12660231362/10^12) .row5 (by norm_num) (by norm_num)

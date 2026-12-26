@@ -3,7 +3,6 @@ module
 public import FixedModulusAsymptotics.Summation
 import FixedModulusAsymptotics.Batch
 import FixedModulusAsymptotics.BinaryMove
-import FixedModulusAsymptotics.ThreeBound
 import FixedModulusAsymptotics.FourBound
 import FixedModulusAsymptotics.FiveMove
 import FixedModulusAsymptotics.Prices
@@ -22,9 +21,6 @@ import Mathlib.Tactic.NormNum
 
 /-!
 # Upper bounds for Cₘ
-
-The identifiers U2–U17, U19, U23, UB and UG follow the theorem index in
-`unitriangular-diameter-asymptotics.md`.
 -/
 
 @[expose] public section
@@ -33,21 +29,17 @@ namespace UnitriangularModularDiameter.FixedModulus
 
 set_option autoImplicit false
 
-/-- The general binary bound from §1, already proved in `FixedModulusDiameter`. -/
+/-- The paper’s Proposition 3 gives the general binary bound. -/
 alias UB := proposition3_limsup
 
 open Prices
 
-/-- Binary masks (§10, B6). -/
+/-- Binary diameter bound from the three masks. -/
 theorem U2 : upperCoefficient 2 ≤ 373 / 400 := by
   exact Sweep.Two.upper
 
-/-- The ternary estimate from §8, M3.3. -/
-theorem U3 : upperCoefficient 3 ≤ 291 / 352 := by
-  exact Sweep.Three.upper
-
-/-- The sharper ternary estimate from §7 of `ternary-diameter.md`. -/
-theorem U3_ternary : upperCoefficient 3 ≤ 81409 / 101262 := by
+/-- Ternary estimate using paired sweeps and a credit for doubles. -/
+theorem U3 : upperCoefficient 3 ≤ 81409 / 101262 := by
   exact Ternary.Realize.upper
 
 theorem U4 : upperCoefficient 4 ≤ 51 / 52 := by
@@ -56,10 +48,10 @@ theorem U4 : upperCoefficient 4 ≤ 51 / 52 := by
 theorem U5 : upperCoefficient 5 ≤ 67 / 72 := by
   exact Sweep.Five.upper
 
-/-- The indexed U6 bound. Section 9.4 derives it via the stronger 123/104. -/
-theorem U6 : upperCoefficient 6 ≤ 2599 / 2196 := by
-  refine (Sweep.Six.window.upper Sweep.Six.offer).trans ?_
-  change (246 : ℝ) / (4 * 52) ≤ _
+/-- The two-coordinate window estimate at modulus six. -/
+theorem U6 : upperCoefficient 6 ≤ 123 / 104 := by
+  refine (Sweep.Six.window.upper Sweep.Six.offer).trans_eq ?_
+  change (246 : ℝ) / (4 * 52) = _
   norm_num
 
 theorem U7 : upperCoefficient 7 ≤ 1007 / 1008 := by
@@ -70,7 +62,7 @@ theorem U8 : upperCoefficient 8 ≤ 31 / 24 := by
   change (31 : ℝ) / (4 * 6) ≤ _
   norm_num
 
-/-- M9. First let n grow with h² active rows per block, then let h grow. -/
+/-- First let n grow with h² active rows per block, then let h grow. -/
 theorem U9 : upperCoefficient 9 ≤ 11 / 9 := by
   apply ge_of_tendsto (linear_limit (11/9) 324)
   filter_upwards [Filter.eventually_ge_atTop 1] with h hh
@@ -82,7 +74,7 @@ theorem U9 : upperCoefficient 9 ≤ 11 / 9 := by
   field_simp
   ring
 
-/-! ## Finite path bounds (§5, P4) -/
+/-! ## Finite path bounds -/
 
 theorem U10 : upperCoefficient 10 ≤ 3 / 2 := by
   refine (Paths.c10.upper Paths.check10).trans ?_
@@ -134,7 +126,7 @@ theorem U23 : upperCoefficient 23 ≤ 2 := by
   change (4 : ℝ) / (2 * (1 * 1 : ℕ)) ≤ _
   norm_num
 
-/-- The radix-19 estimate (§6, R6). The outer limsup varies m after
+/-- The radix-19 estimate. The outer limsup varies m after
 the limsup in the matrix size defining Cₘ. Both logarithms are natural. -/
 theorem UG :
     Filter.limsup (fun m : ℕ => upperCoefficient m / Real.log m) Filter.atTop ≤

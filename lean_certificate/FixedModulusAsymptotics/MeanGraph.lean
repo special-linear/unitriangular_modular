@@ -37,7 +37,7 @@ theorem Capped.chain {S xs n} (h : Capped S xs n) : Chain 19 1 S xs n := by
   | nil => exact .nil
   | cons _ hf _ ih => exact .cons (by rwa [one_mul]) ih
 
-/-- P5 with the unit relabelings unfolded. Each residue occurs once,
+/-- After unfolding the unit relabelings, each residue occurs once,
 so each positive magnitude occurs twice. -/
 structure Graph where
   State : Type

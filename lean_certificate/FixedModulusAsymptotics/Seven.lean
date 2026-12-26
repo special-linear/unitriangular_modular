@@ -16,7 +16,7 @@ open Paths
 
 set_option autoImplicit false
 
-/-! M7.1, with the carrier calculation run on suffixes. Each state stores
+/-! Compute carrier costs on suffixes. Each state stores
 the three excess charges, the nearest nonzero magnitude and a potential.
 Zeros leave the entire state unchanged. -/
 

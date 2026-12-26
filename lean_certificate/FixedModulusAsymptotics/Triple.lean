@@ -3,7 +3,7 @@ module
 public meta import FixedModulusAsymptotics.Paired
 public import FixedModulusAsymptotics.Paired
 
-/-! # Ternary note, §4. The eight controls and the preceding conflict test -/
+/-! # Eight ternary controls and the preceding conflict test -/
 
 @[expose] public section
 

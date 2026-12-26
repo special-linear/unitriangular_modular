@@ -108,7 +108,7 @@ theorem grow (g : G) (T J : Finset I) (i : I) {U W : Finset I}
 noncomputable def test (g : G) (p c j : I) :=
   2*(c.val-p.val) + (cross g (Ioc p c) (Ioo c j)).rank
 
-/-- B1 can equivalently choose the cut by the numerical threshold.
+/-- Choose the cut at the numerical threshold.
 The rank can increase by at most one in a single step. -/
 theorem critical (g : G) (p j : I) (hp : p < j) :
     ∃ c, p ≤ c ∧ c < j ∧ 800*test g p c j ≤ 1119*(j.val-p.val) ∧

@@ -61,9 +61,9 @@ def overhead (L k : ℕ) : ℚ := 2*slack L + 2*startCost k + 10
 theorem overhead_nonneg (L k : ℕ) : 0 ≤ overhead L k := by
   have := slack_ge L; unfold overhead; positivity
 
-/-- Realize the selected P or DP schedule. The matrix loses one column
-in either case. The corresponding decrease in the dimension of W is
-at least one for P and at least two for DP. -/
+/-- A paired sweep removes one column and lowers the dimension of W by
+at least one. Preceding it with a direct sweep raises the guaranteed
+dimension drop to two. -/
 theorem Pool.action [FiniteDimensional R W] (hj : p < j) (hc : c.val+1 = j.val)
     (hg : Fixed a g) (ht : Tail j.val g) (ha : a ≤ p.val) (hk : p.val ≤ a+k)
     (h : Pool L N (region g p j) b t) (hw : Held W (region g p j)) (hf : W ≤ frame a p.val)
