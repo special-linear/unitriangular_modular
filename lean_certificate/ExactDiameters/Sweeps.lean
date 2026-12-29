@@ -1,6 +1,6 @@
 module
 
-public import ExactDiameters.Columns
+public import ExactDiameters.Common.Columns
 import Mathlib.Data.Finset.Max
 
 /-!

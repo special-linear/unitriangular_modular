@@ -20,318 +20,512 @@ name = "FixedModulusAsymptotics"
 [[lean_lib]]
 name = "ExactDiameters"
 
-[[lean_lib]]
-name = "BinaryFlagSearch"
-precompileModules = true
-
-[[lean_lib]]
-name = "PrimeFlagSearch"
-precompileModules = true
-
-[[lean_lib]]
-name = "CornerSearch"
-precompileModules = true
-
-[[lean_lib]]
-name = "BinaryBall"
-precompileModules = true
-
-[[lean_lib]]
-name = "FourColumns"
-precompileModules = true
-
-[[lean_lib]]
-name = "PairColumns"
-precompileModules = true
-
-[[lean_lib]]
-name = "ParityColumns"
-precompileModules = true
-
-[[lean_lib]]
-name = "MixedColumns"
-precompileModules = true
-
-[[lean_lib]]
-name = "BlockColumns"
-precompileModules = true
-
-[[lean_lib]]
-name = "SevenBall"
-precompileModules = true
-
-[[lean_lib]]
-name = "QuarticBall"
-precompileModules = true
-
-[[lean_lib]]
-name = "ModEightBall"
-precompileModules = true
-
-[[lean_lib]]
-name = "FoldedSix"
-precompileModules = true
-
-[[lean_lib]]
-name = "SixBatches"
-precompileModules = true
+# Preserve import names for the expensive checks. Each directory is a
+# source root for native code and for the listed ExactDiameters modules.
+# Give each native module its own shared library so that a change to one
+# computation only invalidates checks that actually import it.
 
 [[lean_lib]]
 name = "Slices"
+srcDir = "ExactComputations/Common"
 precompileModules = true
 
+# These two searches and Representatives read the same Products.txt.
 [[lean_lib]]
-name = "GapSearch"
-precompileModules = true
+name = "ChecksWitnesses"
+srcDir = "ExactComputations/Witnesses"
+roots = [
+  "ExactDiameters.ProductChecks", "ExactDiameters.Products", "ExactDiameters.Representatives"
+]
 
 [[lean_lib]]
-name = "SixSieve"
-precompileModules = true
-
-[[lean_lib]]
-name = "LiftFrames"
-precompileModules = true
-
-[[lean_lib]]
-name = "FrameSeven"
-precompileModules = true
-
-[[lean_lib]]
-name = "FrameEight"
-precompileModules = true
-
-[[lean_lib]]
-name = "FramePaths"
-precompileModules = true
-
-[[lean_lib]]
-name = "FrameFilter"
-precompileModules = true
-
-[[lean_lib]]
-name = "SixDirect"
-precompileModules = true
-
-[[lean_lib]]
-name = "BinaryWindow"
-precompileModules = true
-
-[[lean_lib]]
-name = "BinaryStrips"
-precompileModules = true
-
-[[lean_lib]]
-name = "BinaryFast"
-precompileModules = true
-
-[[lean_lib]]
-name = "BinaryGates"
+name = "BinaryLadder"
+srcDir = "ExactComputations/Witnesses"
 precompileModules = true
 
 [[lean_lib]]
 name = "SixPacked"
+srcDir = "ExactComputations/Witnesses"
 precompileModules = true
 
 [[lean_lib]]
-name = "SixRelay"
+name = "ChecksLower"
+srcDir = "ExactComputations/Lower"
+roots = [
+  "ExactDiameters.BinaryCases", "ExactDiameters.BlockCheck", "ExactDiameters.CornerCases",
+  "ExactDiameters.FourCheck", "ExactDiameters.MixedCheck", "ExactDiameters.PairCheck8",
+  "ExactDiameters.PairCheck9", "ExactDiameters.ParityCheck", "ExactDiameters.PrimeCases",
+  "ExactDiameters.PrimeSeven", "ExactDiameters.SevenSquared"
+]
+
+[[lean_lib]]
+name = "BinaryFlagSearch"
+srcDir = "ExactComputations/Lower"
+precompileModules = true
+
+[[lean_lib]]
+name = "BlockColumns"
+srcDir = "ExactComputations/Lower"
+precompileModules = true
+
+[[lean_lib]]
+name = "CornerSearch"
+srcDir = "ExactComputations/Lower"
+precompileModules = true
+
+[[lean_lib]]
+name = "FourColumns"
+srcDir = "ExactComputations/Lower"
+precompileModules = true
+
+[[lean_lib]]
+name = "MixedColumns"
+srcDir = "ExactComputations/Lower"
+precompileModules = true
+
+[[lean_lib]]
+name = "PairColumns"
+srcDir = "ExactComputations/Lower"
+precompileModules = true
+
+[[lean_lib]]
+name = "ParityColumns"
+srcDir = "ExactComputations/Lower"
+precompileModules = true
+
+[[lean_lib]]
+name = "PrimeFlagSearch"
+srcDir = "ExactComputations/Lower"
+precompileModules = true
+
+[[lean_lib]]
+name = "ChecksInsertion"
+srcDir = "ExactComputations/Insertion"
+roots = [
+  "ExactDiameters.CornerMasks", "ExactDiameters.GapData", "ExactDiameters.GapVerify17",
+  "ExactDiameters.GapVerify18", "ExactDiameters.GapVerify19", "ExactDiameters.GapVerify20",
+  "ExactDiameters.InsertionFormula", "ExactDiameters.InsertionPlans", "ExactDiameters.InsertionRecords",
+  "ExactDiameters.MiddleChecks", "ExactDiameters.MiddleWords", "ExactDiameters.Normalization",
+  "ExactDiameters.OuterSigns", "ExactDiameters.RunChecks", "ExactDiameters.RunPairing"
+]
+
+[[lean_lib]]
+name = "GapSearch"
+srcDir = "ExactComputations/Insertion"
+precompileModules = true
+
+[[lean_lib]]
+name = "ChecksLifts"
+srcDir = "ExactComputations/Lifts"
+roots = [
+  "ExactDiameters.ModEightBallCheck", "ExactDiameters.QuarticBallCheck", "ExactDiameters.SevenBallCheck"
+]
+
+[[lean_lib]]
+name = "ModEightBall"
+srcDir = "ExactComputations/Lifts"
+precompileModules = true
+
+[[lean_lib]]
+name = "QuarticBall"
+srcDir = "ExactComputations/Lifts"
+precompileModules = true
+
+[[lean_lib]]
+name = "SevenBall"
+srcDir = "ExactComputations/Lifts"
+precompileModules = true
+
+[[lean_lib]]
+name = "ChecksSix"
+srcDir = "ExactComputations/Six"
+roots = [
+  "ExactDiameters.ElevenHigh", "ExactDiameters.ElevenLabels", "ExactDiameters.ElevenLow",
+  "ExactDiameters.ElevenRim", "ExactDiameters.NineEdge", "ExactDiameters.NineEleven",
+  "ExactDiameters.NineLabels", "ExactDiameters.NineTen", "ExactDiameters.TenBands",
+  "ExactDiameters.TenLabels", "ExactDiameters.TwelveCenter", "ExactDiameters.TwelveLabels",
+  "ExactDiameters.TwelveOuter"
+]
+
+[[lean_lib]]
+name = "FoldedSix"
+srcDir = "ExactComputations/Six"
+precompileModules = true
+
+[[lean_lib]]
+name = "SixBatches"
+srcDir = "ExactComputations/Six"
 precompileModules = true
 
 [[lean_lib]]
 name = "SixCuts"
+srcDir = "ExactComputations/Six"
 precompileModules = true
 
 [[lean_lib]]
-name = "StackSeven"
+name = "SixDirect"
+srcDir = "ExactComputations/Six"
 precompileModules = true
 
 [[lean_lib]]
-name = "SevenStack"
+name = "SixRelay"
+srcDir = "ExactComputations/Six"
 precompileModules = true
 
 [[lean_lib]]
 name = "SixResidues"
+srcDir = "ExactComputations/Six"
 precompileModules = true
 
 [[lean_lib]]
-name = "SixTails"
-precompileModules = true
-
-[[lean_lib]]
-name = "CompositeStack"
-precompileModules = true
-
-[[lean_lib]]
-name = "CompositeRows"
-precompileModules = true
-
-[[lean_lib]]
-name = "FrameNine"
-precompileModules = true
-
-[[lean_lib]]
-name = "FrameRelay"
-precompileModules = true
-
-[[lean_lib]]
-name = "FrameQuick"
-precompileModules = true
-
-[[lean_lib]]
-name = "FrameProducts"
-precompileModules = true
-
-[[lean_lib]]
-name = "FrameRise"
-precompileModules = true
-
-[[lean_lib]]
-name = "FrameCluster"
-precompileModules = true
-
-[[lean_lib]]
-name = "FrameRank"
-precompileModules = true
-
-[[lean_lib]]
-name = "FrameDrive"
-precompileModules = true
-
-[[lean_lib]]
-name = "FrameCenter"
-precompileModules = true
-
-[[lean_lib]]
-name = "JointDescent"
-precompileModules = true
-
-[[lean_lib]]
-name = "JointProduct"
-precompileModules = true
-
-[[lean_lib]]
-name = "FrameAlternates"
-precompileModules = true
-
-[[lean_lib]]
-name = "JointGrid"
-precompileModules = true
-
-[[lean_lib]]
-name = "JointRange"
-precompileModules = true
-
-[[lean_lib]]
-name = "BinaryTower"
-precompileModules = true
-
-[[lean_lib]]
-name = "BinaryNear"
-precompileModules = true
-
-[[lean_lib]]
-name = "FrameWord"
-precompileModules = true
-
-[[lean_lib]]
-name = "OddBands"
-precompileModules = true
-
-[[lean_lib]]
-name = "WordFrames"
-precompileModules = true
-
-[[lean_lib]]
-name = "BinaryShifts"
-precompileModules = true
-
-[[lean_lib]]
-name = "BinaryRungs"
-precompileModules = true
-
-[[lean_lib]]
-name = "BinaryBorder"
-precompileModules = true
-
-[[lean_lib]]
-name = "BinaryMasks"
-precompileModules = true
-
-[[lean_lib]]
-name = "BinaryClimb"
-precompileModules = true
-
-[[lean_lib]]
-name = "BinaryDuo"
-precompileModules = true
-
-[[lean_lib]]
-name = "BinaryLadder"
-precompileModules = true
-
-[[lean_lib]]
-name = "BinaryGuide"
-precompileModules = true
-
-[[lean_lib]]
-name = "JointStride"
-precompileModules = true
-
-[[lean_lib]]
-name = "BinaryTiles"
-precompileModules = true
-
-[[lean_lib]]
-name = "FrameStage"
-precompileModules = true
-
-[[lean_lib]]
-name = "JointDistributed"
-precompileModules = true
-
-[[lean_lib]]
-name = "BinaryMatch"
-precompileModules = true
-
-[[lean_lib]]
-name = "BinaryFamilies"
-precompileModules = true
-
-[[lean_lib]]
-name = "BinaryChoices"
-precompileModules = true
-
-[[lean_lib]]
-name = "BinaryInside"
-precompileModules = true
-
-[[lean_lib]]
-name = "BinaryStream"
-precompileModules = true
-
-[[lean_lib]]
-name = "SixThin"
+name = "SixSieve"
+srcDir = "ExactComputations/Six"
 precompileModules = true
 
 [[lean_lib]]
 name = "SixTables"
+srcDir = "ExactComputations/Six"
+precompileModules = true
+
+[[lean_lib]]
+name = "SixTails"
+srcDir = "ExactComputations/Six"
+precompileModules = true
+
+[[lean_lib]]
+name = "SixThin"
+srcDir = "ExactComputations/Six"
+precompileModules = true
+
+[[lean_lib]]
+name = "ChecksSeven"
+srcDir = "ExactComputations/Seven"
+roots = [
+  "ExactDiameters.CompositeCheck", "ExactDiameters.StackEleven", "ExactDiameters.StackSetup",
+  "ExactDiameters.StackTen", "ExactDiameters.StackThirteen", "ExactDiameters.StackTwelve"
+]
+
+[[lean_lib]]
+name = "CompositeRows"
+srcDir = "ExactComputations/Seven"
+precompileModules = true
+
+[[lean_lib]]
+name = "CompositeStack"
+srcDir = "ExactComputations/Seven"
+precompileModules = true
+
+[[lean_lib]]
+name = "SevenStack"
+srcDir = "ExactComputations/Seven"
+precompileModules = true
+
+[[lean_lib]]
+name = "StackSeven"
+srcDir = "ExactComputations/Seven"
+precompileModules = true
+
+[[lean_lib]]
+name = "ChecksFrames"
+srcDir = "ExactComputations/Frames"
+roots = [
+  "ExactDiameters.EightBands", "ExactDiameters.EightKernel", "ExactDiameters.SevenBands",
+  "ExactDiameters.SevenKernel"
+]
+
+[[lean_lib]]
+name = "FrameAlternates"
+srcDir = "ExactComputations/Frames"
+precompileModules = true
+
+[[lean_lib]]
+name = "FrameCenter"
+srcDir = "ExactComputations/Frames"
+precompileModules = true
+
+[[lean_lib]]
+name = "FrameCluster"
+srcDir = "ExactComputations/Frames"
+precompileModules = true
+
+[[lean_lib]]
+name = "FrameDrive"
+srcDir = "ExactComputations/Frames"
+precompileModules = true
+
+[[lean_lib]]
+name = "FrameEight"
+srcDir = "ExactComputations/Frames"
+precompileModules = true
+
+[[lean_lib]]
+name = "FrameFilter"
+srcDir = "ExactComputations/Frames"
+precompileModules = true
+
+[[lean_lib]]
+name = "FrameNine"
+srcDir = "ExactComputations/Frames"
+precompileModules = true
+
+[[lean_lib]]
+name = "FramePaths"
+srcDir = "ExactComputations/Frames"
+precompileModules = true
+
+[[lean_lib]]
+name = "FrameProducts"
+srcDir = "ExactComputations/Frames"
+precompileModules = true
+
+[[lean_lib]]
+name = "FrameQuick"
+srcDir = "ExactComputations/Frames"
+precompileModules = true
+
+[[lean_lib]]
+name = "FrameRank"
+srcDir = "ExactComputations/Frames"
+precompileModules = true
+
+[[lean_lib]]
+name = "FrameRelay"
+srcDir = "ExactComputations/Frames"
+precompileModules = true
+
+[[lean_lib]]
+name = "FrameRise"
+srcDir = "ExactComputations/Frames"
+precompileModules = true
+
+[[lean_lib]]
+name = "FrameSeven"
+srcDir = "ExactComputations/Frames"
+precompileModules = true
+
+[[lean_lib]]
+name = "FrameStage"
+srcDir = "ExactComputations/Frames"
+precompileModules = true
+
+[[lean_lib]]
+name = "LiftFrames"
+srcDir = "ExactComputations/Frames"
+precompileModules = true
+
+[[lean_lib]]
+name = "JointDescent"
+srcDir = "ExactComputations/Joint"
+precompileModules = true
+
+[[lean_lib]]
+name = "JointDistributed"
+srcDir = "ExactComputations/Joint"
+precompileModules = true
+
+[[lean_lib]]
+name = "JointGrid"
+srcDir = "ExactComputations/Joint"
+precompileModules = true
+
+[[lean_lib]]
+name = "JointProduct"
+srcDir = "ExactComputations/Joint"
+precompileModules = true
+
+[[lean_lib]]
+name = "JointRange"
+srcDir = "ExactComputations/Joint"
+precompileModules = true
+
+[[lean_lib]]
+name = "JointStride"
+srcDir = "ExactComputations/Joint"
+precompileModules = true
+
+[[lean_lib]]
+name = "ChecksProducts"
+srcDir = "ExactComputations/Products"
+roots = [
+  "ExactDiameters.QuarticEdges", "ExactDiameters.QuarticEight", "ExactDiameters.QuarticMiddle",
+  "ExactDiameters.QuarticNine", "ExactDiameters.QuarticReady", "ExactDiameters.QuarticTen",
+  "ExactDiameters.SevenQuartic"
+]
+
+[[lean_lib]]
+name = "FrameWord"
+srcDir = "ExactComputations/Products"
 precompileModules = true
 
 [[lean_lib]]
 name = "QuarticWords"
+srcDir = "ExactComputations/Products"
 precompileModules = true
 
 [[lean_lib]]
-name = "BinaryIntervals"
+name = "WordFrames"
+srcDir = "ExactComputations/Products"
 precompileModules = true
 
 [[lean_lib]]
-name = "BinaryBatches"
+name = "ChecksOdd"
+srcDir = "ExactComputations/Odd"
+roots = [
+  "ExactDiameters.OddKeys", "ExactDiameters.QuinaryEight", "ExactDiameters.QuinaryMiddle",
+  "ExactDiameters.QuinaryNine", "ExactDiameters.QuinaryReady", "ExactDiameters.QuinaryRim",
+  "ExactDiameters.QuinarySeven", "ExactDiameters.QuinaryTen", "ExactDiameters.TernaryEight",
+  "ExactDiameters.TernaryMiddle", "ExactDiameters.TernaryNine", "ExactDiameters.TernaryReady",
+  "ExactDiameters.TernaryRim", "ExactDiameters.TernaryTen"
+]
+
+[[lean_lib]]
+name = "DeferredRows"
+srcDir = "ExactComputations/Odd"
+precompileModules = true
+
+[[lean_lib]]
+name = "OddBands"
+srcDir = "ExactComputations/Odd"
 precompileModules = true
 
 [[lean_lib]]
 name = "QuinarySteps"
+srcDir = "ExactComputations/Odd"
 precompileModules = true
 
 [[lean_lib]]
-name = "DeferredRows"
+name = "ChecksBinary"
+srcDir = "ExactComputations/Binary"
+roots = [
+  "ExactDiameters.BinaryCoverCheck", "ExactDiameters.WindowAffine", "ExactDiameters.WindowCheck",
+  "ExactDiameters.WindowLabels"
+]
+
+[[lean_lib]]
+name = "BinaryBall"
+srcDir = "ExactComputations/Binary"
+precompileModules = true
+
+[[lean_lib]]
+name = "BinaryFast"
+srcDir = "ExactComputations/Binary"
+precompileModules = true
+
+[[lean_lib]]
+name = "BinaryGates"
+srcDir = "ExactComputations/Binary"
+precompileModules = true
+
+[[lean_lib]]
+name = "BinaryStrips"
+srcDir = "ExactComputations/Binary"
+precompileModules = true
+
+[[lean_lib]]
+name = "BinaryWindow"
+srcDir = "ExactComputations/Binary"
+precompileModules = true
+
+[[lean_lib]]
+name = "ChecksTower"
+srcDir = "ExactComputations/Tower"
+roots = [
+  "ExactDiameters.CompactMasks", "ExactDiameters.TowerFourteenLifts0", "ExactDiameters.TowerFourteenLifts1",
+  "ExactDiameters.TowerFourteenMiddle0", "ExactDiameters.TowerFourteenMiddle1", "ExactDiameters.TowerFourteenMiddle2",
+  "ExactDiameters.TowerFourteenMiddle3", "ExactDiameters.TowerThirteenLifts", "ExactDiameters.TowerThirteenMiddle",
+  "ExactDiameters.TowerTwelveLifts", "ExactDiameters.TowerTwelveMiddle"
+]
+
+[[lean_lib]]
+name = "BinaryBorder"
+srcDir = "ExactComputations/Tower"
+precompileModules = true
+
+[[lean_lib]]
+name = "BinaryClimb"
+srcDir = "ExactComputations/Tower"
+precompileModules = true
+
+[[lean_lib]]
+name = "BinaryDuo"
+srcDir = "ExactComputations/Tower"
+precompileModules = true
+
+[[lean_lib]]
+name = "BinaryGuide"
+srcDir = "ExactComputations/Tower"
+precompileModules = true
+
+[[lean_lib]]
+name = "BinaryMasks"
+srcDir = "ExactComputations/Tower"
+precompileModules = true
+
+[[lean_lib]]
+name = "BinaryNear"
+srcDir = "ExactComputations/Tower"
+precompileModules = true
+
+[[lean_lib]]
+name = "BinaryRungs"
+srcDir = "ExactComputations/Tower"
+precompileModules = true
+
+[[lean_lib]]
+name = "BinaryShifts"
+srcDir = "ExactComputations/Tower"
+precompileModules = true
+
+[[lean_lib]]
+name = "BinaryTower"
+srcDir = "ExactComputations/Tower"
+precompileModules = true
+
+[[lean_lib]]
+name = "ChecksBoundary"
+srcDir = "ExactComputations/Boundary"
+roots = [
+  "ExactDiameters.TowerFinalLast0", "ExactDiameters.TowerFinalLast1", "ExactDiameters.TowerFinalLast2",
+  "ExactDiameters.TowerFinalLast3", "ExactDiameters.TowerFinalLast4", "ExactDiameters.TowerFinalLast5",
+  "ExactDiameters.TowerFinalLast6", "ExactDiameters.TowerFinalLast7"
+]
+
+[[lean_lib]]
+name = "BinaryBatches"
+srcDir = "ExactComputations/Boundary"
+precompileModules = true
+
+[[lean_lib]]
+name = "BinaryChoices"
+srcDir = "ExactComputations/Boundary"
+precompileModules = true
+
+[[lean_lib]]
+name = "BinaryFamilies"
+srcDir = "ExactComputations/Boundary"
+precompileModules = true
+
+[[lean_lib]]
+name = "BinaryInside"
+srcDir = "ExactComputations/Boundary"
+precompileModules = true
+
+[[lean_lib]]
+name = "BinaryIntervals"
+srcDir = "ExactComputations/Boundary"
+precompileModules = true
+
+[[lean_lib]]
+name = "BinaryMatch"
+srcDir = "ExactComputations/Boundary"
+precompileModules = true
+
+[[lean_lib]]
+name = "BinaryStream"
+srcDir = "ExactComputations/Boundary"
+precompileModules = true
+
+[[lean_lib]]
+name = "BinaryTiles"
+srcDir = "ExactComputations/Boundary"
 precompileModules = true

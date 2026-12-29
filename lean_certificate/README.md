@@ -13,6 +13,8 @@ and further bounds on the asymptotic diameter.
   bounds on the leading coefficients cₘ and Cₘ. It shares the definitions
   and namespace of `FixedModulusDiameter`. Both earlier libraries build
   independently.
+- Import [`ExactDiameters`](ExactDiameters.lean) for 21 exact values. This
+  library has a [separate build procedure](#building-exactdiameters-from-a-fresh-clone).
 
 | Paper | Lean module |
 | --- | --- |
@@ -29,27 +31,70 @@ and further bounds on the asymptotic diameter.
 
 ## Build
 
-From `lean_certificate`, run `lake build` for all three libraries,
+From `lean_certificate`, run `lake build` for the three default libraries,
 `lake build FixedModulusDiameter` for §3 and its dependencies, or
 `lake build FixedModulusAsymptotics` to check the coefficient bounds.
 On a fresh checkout, `lake exe cache get` fetches precompiled Mathlib artifacts.
 Elan selects the version in `lean-toolchain`, and Lake uses the revisions in
 `lake-manifest.json`.
 
-The exact finite calculations have a separate entry point,
-[`ExactDiameters`](ExactDiameters.lean). In the namespace
+## Exact diameters
+
+Import [`ExactDiameters`](ExactDiameters.lean) for the 21 finite results.
+In the namespace
 `UnitriangularModularDiameter.Exact`, the theorem `diameter_of_mem` gives
 `diameter (n - 1) m = k` for every triple `(n, m, k)` in `exactValues`.
 The finite checks use Lean's native compiler through `native_decide` and
 `bv_decide`. To inspect the combined dependencies, import `ExactDiameters`
 and run `#print axioms UnitriangularModularDiameter.Exact.diameter_of_mem`.
 
-Several checks build large distance tables. Run `python check_exact.py`
-with Python 3.11 or later to build the local dependencies one target at a
-time. A single check can still use multiple CPU cores. On restart, the
-script uses Lake's `--no-build` option to skip groups of up-to-date targets.
-Use `python check_exact.py SevenFive` to check just that module and its
-dependencies, or add `--plan` to list the targets without starting Lean.
+The [source map](ExactDiameters/README.md) links the individual theorems
+to the proofs and explains where the native checks live.
+
+### Building ExactDiameters from a fresh clone
+
+Plain `lake build` skips `ExactDiameters`. For a first build, we recommend
+[`check_exact.py`](check_exact.py). Several checks build large distance tables.
+The script asks Lake to build one local target at a time in dependency order
+to limit peak memory use. A single target can still use several CPU cores
+and substantial RAM. Allow several days for a full build on a desktop.
+
+Install Git, Elan and Python 3.11 or newer. Elan provides the project's
+pinned Lean and Lake toolchain. The script uses only the Python standard
+library. If your Python command is `python3`,
+substitute it for `python` below. Starting at the repository root, run
+
+```sh
+cd lean_certificate
+lake exe cache get
+python check_exact.py
+```
+
+The cache command downloads precompiled Mathlib dependencies. The final
+command builds the local checks, all 21 results and the combined theorem.
+You can also run `lake build ExactDiameters` directly without Python. Lake
+may then build several memory-intensive checks at once.
+
+### Checking selected results and resuming
+
+Run these commands from `lean_certificate`. The [source map](ExactDiameters/README.md)
+lists the module for each matrix size and modulus.
+
+| Goal | Command |
+|---|---|
+| Preview the full dependency order without running Lake | `python check_exact.py --plan` |
+| Preview the targets needed for size 7 modulo 5 | `python check_exact.py --plan SevenFive` |
+| Build that result and its dependencies | `python check_exact.py SevenFive` |
+| Build two results, sharing common dependencies | `python check_exact.py SevenFive EightThree` |
+
+You can use a unique short name such as `SevenFive`, a path such as
+`Results.SevenFive`, or the full module name `ExactDiameters.Results.SevenFive`.
+
+**To resume after an interruption**, keep `.lake/` and rerun the same command.
+Lake reuses completed targets that are still up to date. An interrupted
+computation restarts from the beginning of that target. If a target fails,
+the script stops and shows Lake's diagnostics. Fix the reported problem
+before rerunning the command.
 
 ## Coefficient bounds and proof status
 

@@ -1,22 +1,22 @@
 module
 
 public import ExactDiameters.Coordinates
-public import ExactDiameters.BinaryLower
-public import ExactDiameters.PrimeProof
+public import ExactDiameters.Exclusions.BinaryLower
+public import ExactDiameters.Exclusions.PrimeProof
 public import ExactDiameters.PrimeCases
 public import ExactDiameters.PrimeSeven
 public import ExactDiameters.SevenSquared
-public import ExactDiameters.CornerProof
+public import ExactDiameters.Exclusions.CornerProof
 public import ExactDiameters.CornerCases
-public import ExactDiameters.ParityProof
+public import ExactDiameters.Exclusions.ParityProof
 public import ExactDiameters.ParityCheck
-public import ExactDiameters.MixedProof
+public import ExactDiameters.Exclusions.MixedProof
 public import ExactDiameters.MixedCheck
-public import ExactDiameters.BlockProof
+public import ExactDiameters.Exclusions.BlockProof
 public import ExactDiameters.BlockCheck
-public import ExactDiameters.FourProof
+public import ExactDiameters.Exclusions.FourProof
 public import ExactDiameters.FourCheck
-public import ExactDiameters.PairProof
+public import ExactDiameters.Exclusions.PairProof
 public import ExactDiameters.PairCheck8
 public import ExactDiameters.PairCheck9
 public import FixedModulusDiameter.Target
