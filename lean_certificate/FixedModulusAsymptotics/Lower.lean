@@ -1,8 +1,8 @@
 module
 
-public import FixedModulusAsymptotics.Reduction
-import FixedModulusAsymptotics.Closure
-import FixedModulusAsymptotics.Weighted
+public import FixedModulusAsymptotics.Lower.Reduction
+import FixedModulusAsymptotics.Lower.Refined.Closure
+import FixedModulusAsymptotics.Lower.Weighted
 import Mathlib.Data.Nat.Choose.Cast
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum

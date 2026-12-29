@@ -1,22 +1,22 @@
 module
 
-public import FixedModulusAsymptotics.Summation
-import FixedModulusAsymptotics.Batch
-import FixedModulusAsymptotics.BinaryMove
-import FixedModulusAsymptotics.FourBound
-import FixedModulusAsymptotics.FiveMove
-import FixedModulusAsymptotics.Prices
-import FixedModulusAsymptotics.Triple
-import FixedModulusAsymptotics.SevenBound
-import FixedModulusAsymptotics.Ternary
-import FixedModulusAsymptotics.TernaryBound
-import FixedModulusAsymptotics.Mean
-import FixedModulusAsymptotics.PathBound
+public import FixedModulusAsymptotics.Upper.Common.Summation
+import FixedModulusAsymptotics.Upper.Nine.Batch
+import FixedModulusAsymptotics.Upper.Binary.BinaryMove
+import FixedModulusAsymptotics.Upper.Four.FourBound
+import FixedModulusAsymptotics.Upper.Five.FiveMove
+import FixedModulusAsymptotics.Upper.Common.Prices
+import FixedModulusAsymptotics.Upper.Ternary.Triple
+import FixedModulusAsymptotics.Upper.Seven.SevenBound
+import FixedModulusAsymptotics.Upper.Ternary.Ternary
+import FixedModulusAsymptotics.Upper.Ternary.TernaryBound
+import FixedModulusAsymptotics.Upper.Radix.Mean
+import FixedModulusAsymptotics.Upper.Schedules.PathBound
 import Mathlib.Topology.Order.LiminfLimsup
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity.Basic
 import Mathlib.Tactic.Ring
-import FixedModulusAsymptotics.Checks
+import FixedModulusAsymptotics.Upper.Schedules.Checks
 import Mathlib.Tactic.NormNum
 
 /-!
