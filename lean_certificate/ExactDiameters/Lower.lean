@@ -1,8 +1,27 @@
 module
 
 public import ExactDiameters.Coordinates
+public import ExactDiameters.BinaryLower
+public import ExactDiameters.PrimeProof
+public import ExactDiameters.PrimeCases
+public import ExactDiameters.PrimeSeven
+public import ExactDiameters.SevenSquared
+public import ExactDiameters.CornerProof
+public import ExactDiameters.CornerCases
+public import ExactDiameters.ParityProof
+public import ExactDiameters.ParityCheck
+public import ExactDiameters.MixedProof
+public import ExactDiameters.MixedCheck
+public import ExactDiameters.BlockProof
+public import ExactDiameters.BlockCheck
+public import ExactDiameters.FourProof
+public import ExactDiameters.FourCheck
+public import ExactDiameters.PairProof
+public import ExactDiameters.PairCheck8
+public import ExactDiameters.PairCheck9
 public import FixedModulusDiameter.Target
 public import FixedModulusDiameter.Bounds
+import Mathlib.Tactic.FinCases
 
 /-!
 # Matrices requiring long words
@@ -58,54 +77,198 @@ def witness_6_mod_8 : Unitriangular 5 8 :=
     | 4, 6 => 1
     | _, _ => 0
 
-def witness_9_mod_2 : Unitriangular 8 2 :=
-  ofUpper fun i j => match i.val + 1, j.val + 1 with
-    | 1, 4 | 1, 9 | 2, 8 | 3, 7 | 5, 9 | 6, 7 => 1
-    | _, _ => 0
-
-def witness_10_mod_2 : Unitriangular 9 2 :=
-  ofUpper fun i j => match i.val + 1, j.val + 1 with
-    | 1, 5 | 1, 10 | 2, 6 | 2, 9 | 2, 10 | 3, 8 | 4, 5 | 4, 6 | 7, 10 => 1
-    | _, _ => 0
-
-def witness_11_mod_2 : Unitriangular 10 2 :=
-  ofUpper fun i j => match i.val + 1, j.val + 1 with
-    | 1, 5 | 1, 6 | 1, 11 | 2, 5 | 2, 10 | 3, 9 | 4, 8 | 7, 10 => 1
-    | _, _ => 0
-
 /-! ## Shorter-word exclusions -/
 
-theorem exclude_6_mod_7 : Excludes (centralTriple 7 3 3) 24 := by sorry
+open PrimeFlag in
+set_option maxHeartbeats 3000000 in
+theorem exclude_6_mod_7 : Excludes (centralTriple 7 3 3) 24 := by
+  let : Fact (Nat.Prime (6+1)) := ⟨by decide⟩
+  apply PrimeFlag.excludes (m := 6) (by decide) inv7 _ rows6 pivots6
+    coeff6 _ _ _ _ _ check6
+  · unfold Valid
+    decide +kernel
+  · constructor
+    · decide +kernel
+    · apply BinaryFlag.lower_of_check
+      decide +kernel
+    · unfold Function.Injective
+      decide +kernel
+    · decide +kernel
+    · decide +kernel
+  · unfold Tracks
+    decide +kernel
+  · exact ⟨by simp, by simp⟩
+  · decide +kernel
 
-theorem exclude_6_mod_8 : Excludes witness_6_mod_8 26 := by sorry
+open PairColumns in
+set_option maxHeartbeats 3000000 in
+theorem exclude_6_mod_8 : Excludes witness_6_mod_8 26 := by
+  have hi : witness_6_mod_8⁻¹ =
+      ofUpper (m := 8) (fun i j => inverse8[i.val][j.val]) := by
+    apply inv_eq_of_mul_eq_one_left
+    apply matrix_injective
+    decide +kernel
+  apply PairColumns.excludes mod8_sound _ _ check8
+  · decide +kernel
+  · rw [hi]
+    decide +kernel
 
-theorem exclude_6_mod_9 : Excludes (centralTriple 9 4 3) 26 := by sorry
+open PairColumns in
+set_option maxHeartbeats 3000000 in
+theorem exclude_6_mod_9 : Excludes (centralTriple 9 4 3) 26 := by
+  have hi : (centralTriple 9 4 3)⁻¹ =
+      ofUpper (m := 9) (fun i j => inverse9[i.val][j.val]) := by
+    apply inv_eq_of_mul_eq_one_left
+    apply matrix_injective
+    decide +kernel
+  apply PairColumns.excludes mod9_sound _ _ check9
+  · decide +kernel
+  · rw [hi]
+    decide +kernel
 
-theorem exclude_6_mod_10 : Excludes (centralTriple 10 5 4) 30 := by sorry
+set_option maxHeartbeats 3000000 in
+theorem exclude_6_mod_10 : Excludes (centralTriple 10 5 4) 30 := by
+  have hi : (centralTriple 10 5 4)⁻¹ = centralTriple 10 5 6 := by
+    apply inv_eq_of_mul_eq_one_left
+    apply matrix_injective
+    decide +kernel
+  apply ParityColumns.excludes _ _ _ ParityColumns.checked
+  · rfl
+  · rw [hi]
+    rfl
+  · apply ParityColumns.target_fixed
+    intro i j
+    fin_cases i <;> fin_cases j <;> decide +kernel
 
-theorem exclude_6_mod_11 : Excludes (adjacentAndCorner 11 3) 29 := by sorry
+theorem exclude_6_mod_11 : Excludes (adjacentAndCorner 11 3) 29 := by
+  exact Corner.excludes (m := 10) (r := 5) (extra := 4)
+    (q := 5) (z := 3) (by unfold Corner.Target; repeat' first | rfl | apply And.intro)
+    (by decide +kernel) Corner.check11
 
-theorem exclude_6_mod_12 : Excludes (adjacentAndCorner 12 1) 32 := by sorry
+theorem exclude_6_mod_12 : Excludes (adjacentAndCorner 12 1) 32 := by
+  exact Corner.excludes (m := 11) (r := 6) (extra := 2)
+    (q := 6) (z := 1) (by unfold Corner.Target; repeat' first | rfl | apply And.intro)
+    (by decide +kernel) Corner.check12
 
-theorem exclude_7_mod_4 : Excludes (antidiagonal 6 4) 28 := by sorry
+set_option maxHeartbeats 3000000 in
+theorem exclude_7_mod_4 : Excludes (antidiagonal 6 4) 28 := by
+  have he : (antidiagonal 6 4)⁻¹ = antidiagonal 6 4 := by
+    apply inv_eq_of_mul_eq_one_left
+    apply matrix_injective
+    decide +kernel
+  apply FourColumns.excludes _ _ FourColumns.checked
+  · decide +kernel
+  · rw [he]
+    decide +kernel
 
-theorem exclude_7_mod_5 : Excludes (antidiagonal 6 5) 29 := by sorry
+open PrimeFlag in
+set_option maxHeartbeats 3000000 in
+theorem exclude_7_mod_5 : Excludes (antidiagonal 6 5) 29 := by
+  let : Fact (Nat.Prime (4+1)) := ⟨by decide⟩
+  apply PrimeFlag.excludes (m := 4) (by decide) inv5 _ rows7 pivots7
+    coeff7 _ _ _ _ _ check7
+  · unfold Valid
+    decide +kernel
+  · constructor
+    · decide +kernel
+    · apply BinaryFlag.lower_of_check
+      decide +kernel
+    · unfold Function.Injective
+      decide +kernel
+    · decide +kernel
+    · decide +kernel
+  · unfold Tracks
+    decide +kernel
+  · apply fresh_initial _ _ 2
+    · decide +kernel
+    · funext i
+      exact (by decide +kernel : ∀ i, BinaryFlag.pivot pivots7 i = FixedModulus.Pivots.target i) i
+  · decide +kernel
 
-theorem exclude_7_mod_6 : Excludes (antidiagonal 6 6) 32 := by sorry
+set_option maxHeartbeats 3000000 in
+theorem exclude_7_mod_6 : Excludes (antidiagonal 6 6) 32 := by
+  apply MixedColumns.excludes _ _ _ MixedColumns.checked
+  · rfl
+  · apply inv_eq_of_mul_eq_one_left
+    apply matrix_injective
+    decide +kernel
+  · apply MixedColumns.target_fixed
+    intro i j
+    fin_cases i <;> fin_cases j <;> decide +kernel
 
-theorem exclude_7_mod_7 : Excludes (antidiagonal 6 7) 33 := by sorry
+open PrimeFlag in
+set_option maxHeartbeats 3000000 in
+theorem exclude_7_mod_7 : Excludes (antidiagonal 6 7) 33 := by
+  let : Fact (Nat.Prime (6+1)) := ⟨by decide⟩
+  apply PrimeFlag.excludes (m := 6) (by decide) inv7 _ rows7mod7 pivots7mod7
+    coeff7mod7 _ _ _ _ _ check7mod7
+  · unfold Valid
+    decide +kernel
+  · constructor
+    · decide +kernel
+    · apply BinaryFlag.lower_of_check
+      decide +kernel
+    · unfold Function.Injective
+      decide +kernel
+    · decide +kernel
+    · decide +kernel
+  · unfold Tracks
+    decide +kernel
+  · apply fresh_initial _ _ 3
+    · decide +kernel
+    · funext i
+      exact (by decide +kernel : ∀ i, BinaryFlag.pivot pivots7mod7 i = FixedModulus.Pivots.target i) i
+  · decide +kernel
 
-theorem exclude_8_mod_4 : Excludes (antidiagonal 7 4) 36 := by sorry
+set_option maxHeartbeats 3000000 in
+theorem exclude_8_mod_4 : Excludes (antidiagonal 7 4) 36 := by
+  apply BlockColumns.excludes _ _ _ BlockColumns.checked
+  · rfl
+  · apply inv_eq_of_mul_eq_one_left
+    apply matrix_injective
+    decide +kernel
+  · apply BlockColumns.target_fixed
+    intro i j
+    fin_cases i <;> fin_cases j <;> decide +kernel
 
-theorem exclude_8_mod_5 : Excludes (antidiagonal 7 5) 37 := by sorry
-
-theorem exclude_9_mod_2 : Excludes witness_9_mod_2 41 := by sorry
-
-theorem exclude_10_mod_2 : Excludes witness_10_mod_2 51 := by sorry
-
-theorem exclude_11_mod_2 : Excludes witness_11_mod_2 62 := by sorry
+open PrimeFlag in
+set_option maxHeartbeats 3000000 in
+theorem exclude_8_mod_5 : Excludes (antidiagonal 7 5) 37 := by
+  let : Fact (Nat.Prime (4+1)) := ⟨by decide⟩
+  apply PrimeFlag.excludes (m := 4) (by decide) inv5 _ rows8 pivots8
+    coeff8 _ _ _ _ _ check8
+  · unfold Valid
+    decide +kernel
+  · constructor
+    · decide +kernel
+    · apply BinaryFlag.lower_of_check
+      decide +kernel
+    · unfold Function.Injective
+      decide +kernel
+    · decide +kernel
+    · decide +kernel
+  · unfold Tracks
+    decide +kernel
+  · apply fresh_initial _ _ 2
+    · decide +kernel
+    · funext i
+      exact (by decide +kernel : ∀ i, BinaryFlag.pivot pivots8 i = FixedModulus.Pivots.target i) i
+  · decide +kernel
 
 /-! ## Diameter lower bounds -/
+
+/-- In size five the target is already reached by the abelian quotient. -/
+theorem lower_5_mod_17 : 32 ≤ diameter 4 17 :=
+  remark1_diameter_lower_bound (d := 4) (m := 17) (by decide)
+
+theorem lower_5_mod_18 : 36 ≤ diameter 4 18 :=
+  remark1_diameter_lower_bound (d := 4) (m := 18) (by decide)
+
+theorem lower_5_mod_19 : 36 ≤ diameter 4 19 :=
+  remark1_diameter_lower_bound (d := 4) (m := 19) (by decide)
+
+theorem lower_5_mod_20 : 40 ≤ diameter 4 20 :=
+  remark1_diameter_lower_bound (d := 4) (m := 20) (by decide)
 
 theorem lower_6_mod_7 : 25 ≤ diameter 5 7 := exclude_6_mod_7.diameter_lower
 
@@ -141,17 +304,8 @@ theorem lower_8_mod_4 : 38 ≤ diameter 7 4 :=
 
 theorem lower_8_mod_5 : 38 ≤ diameter 7 5 := exclude_8_mod_5.diameter_lower
 
-theorem lower_9_mod_2 : 43 ≤ diameter 8 2 :=
-  exclude_9_mod_2.diameter_lower_of_parity (by decide) (by decide)
-
 theorem lower_9_mod_3 : 40 ≤ diameter 8 3 :=
   (FixedModulus.proposition1 (n := 9) (m := 3) (by decide) (by decide)).1
-
-theorem lower_10_mod_2 : 53 ≤ diameter 9 2 :=
-  exclude_10_mod_2.diameter_lower_of_parity (by decide) (by decide)
-
-theorem lower_11_mod_2 : 64 ≤ diameter 10 2 :=
-  exclude_11_mod_2.diameter_lower_of_parity (by decide) (by decide)
 
 end
 

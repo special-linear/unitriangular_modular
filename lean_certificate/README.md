@@ -36,6 +36,21 @@ On a fresh checkout, `lake exe cache get` fetches precompiled Mathlib artifacts.
 Elan selects the version in `lean-toolchain`, and Lake uses the revisions in
 `lake-manifest.json`.
 
+The exact finite calculations have a separate entry point,
+[`ExactDiameters`](ExactDiameters.lean). In the namespace
+`UnitriangularModularDiameter.Exact`, the theorem `diameter_of_mem` gives
+`diameter (n - 1) m = k` for every triple `(n, m, k)` in `exactValues`.
+The finite checks use Lean's native compiler through `native_decide` and
+`bv_decide`. To inspect the combined dependencies, import `ExactDiameters`
+and run `#print axioms UnitriangularModularDiameter.Exact.diameter_of_mem`.
+
+Several checks build large distance tables. Run `python check_exact.py`
+with Python 3.11 or later to build the local dependencies one target at a
+time. A single check can still use multiple CPU cores. On restart, the
+script uses Lake's `--no-build` option to skip groups of up-to-date targets.
+Use `python check_exact.py SevenFive` to check just that module and its
+dependencies, or add `--plan` to list the targets without starting Lean.
+
 ## Coefficient bounds and proof status
 
 The names `L` and `U` with a numerical suffix denote lower and upper

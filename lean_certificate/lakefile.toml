@@ -19,3 +19,319 @@ name = "FixedModulusAsymptotics"
 
 [[lean_lib]]
 name = "ExactDiameters"
+
+[[lean_lib]]
+name = "BinaryFlagSearch"
+precompileModules = true
+
+[[lean_lib]]
+name = "PrimeFlagSearch"
+precompileModules = true
+
+[[lean_lib]]
+name = "CornerSearch"
+precompileModules = true
+
+[[lean_lib]]
+name = "BinaryBall"
+precompileModules = true
+
+[[lean_lib]]
+name = "FourColumns"
+precompileModules = true
+
+[[lean_lib]]
+name = "PairColumns"
+precompileModules = true
+
+[[lean_lib]]
+name = "ParityColumns"
+precompileModules = true
+
+[[lean_lib]]
+name = "MixedColumns"
+precompileModules = true
+
+[[lean_lib]]
+name = "BlockColumns"
+precompileModules = true
+
+[[lean_lib]]
+name = "SevenBall"
+precompileModules = true
+
+[[lean_lib]]
+name = "QuarticBall"
+precompileModules = true
+
+[[lean_lib]]
+name = "ModEightBall"
+precompileModules = true
+
+[[lean_lib]]
+name = "FoldedSix"
+precompileModules = true
+
+[[lean_lib]]
+name = "SixBatches"
+precompileModules = true
+
+[[lean_lib]]
+name = "Slices"
+precompileModules = true
+
+[[lean_lib]]
+name = "GapSearch"
+precompileModules = true
+
+[[lean_lib]]
+name = "SixSieve"
+precompileModules = true
+
+[[lean_lib]]
+name = "LiftFrames"
+precompileModules = true
+
+[[lean_lib]]
+name = "FrameSeven"
+precompileModules = true
+
+[[lean_lib]]
+name = "FrameEight"
+precompileModules = true
+
+[[lean_lib]]
+name = "FramePaths"
+precompileModules = true
+
+[[lean_lib]]
+name = "FrameFilter"
+precompileModules = true
+
+[[lean_lib]]
+name = "SixDirect"
+precompileModules = true
+
+[[lean_lib]]
+name = "BinaryWindow"
+precompileModules = true
+
+[[lean_lib]]
+name = "BinaryStrips"
+precompileModules = true
+
+[[lean_lib]]
+name = "BinaryFast"
+precompileModules = true
+
+[[lean_lib]]
+name = "BinaryGates"
+precompileModules = true
+
+[[lean_lib]]
+name = "SixPacked"
+precompileModules = true
+
+[[lean_lib]]
+name = "SixRelay"
+precompileModules = true
+
+[[lean_lib]]
+name = "SixCuts"
+precompileModules = true
+
+[[lean_lib]]
+name = "StackSeven"
+precompileModules = true
+
+[[lean_lib]]
+name = "SevenStack"
+precompileModules = true
+
+[[lean_lib]]
+name = "SixResidues"
+precompileModules = true
+
+[[lean_lib]]
+name = "SixTails"
+precompileModules = true
+
+[[lean_lib]]
+name = "CompositeStack"
+precompileModules = true
+
+[[lean_lib]]
+name = "CompositeRows"
+precompileModules = true
+
+[[lean_lib]]
+name = "FrameNine"
+precompileModules = true
+
+[[lean_lib]]
+name = "FrameRelay"
+precompileModules = true
+
+[[lean_lib]]
+name = "FrameQuick"
+precompileModules = true
+
+[[lean_lib]]
+name = "FrameProducts"
+precompileModules = true
+
+[[lean_lib]]
+name = "FrameRise"
+precompileModules = true
+
+[[lean_lib]]
+name = "FrameCluster"
+precompileModules = true
+
+[[lean_lib]]
+name = "FrameRank"
+precompileModules = true
+
+[[lean_lib]]
+name = "FrameDrive"
+precompileModules = true
+
+[[lean_lib]]
+name = "FrameCenter"
+precompileModules = true
+
+[[lean_lib]]
+name = "JointDescent"
+precompileModules = true
+
+[[lean_lib]]
+name = "JointProduct"
+precompileModules = true
+
+[[lean_lib]]
+name = "FrameAlternates"
+precompileModules = true
+
+[[lean_lib]]
+name = "JointGrid"
+precompileModules = true
+
+[[lean_lib]]
+name = "JointRange"
+precompileModules = true
+
+[[lean_lib]]
+name = "BinaryTower"
+precompileModules = true
+
+[[lean_lib]]
+name = "BinaryNear"
+precompileModules = true
+
+[[lean_lib]]
+name = "FrameWord"
+precompileModules = true
+
+[[lean_lib]]
+name = "OddBands"
+precompileModules = true
+
+[[lean_lib]]
+name = "WordFrames"
+precompileModules = true
+
+[[lean_lib]]
+name = "BinaryShifts"
+precompileModules = true
+
+[[lean_lib]]
+name = "BinaryRungs"
+precompileModules = true
+
+[[lean_lib]]
+name = "BinaryBorder"
+precompileModules = true
+
+[[lean_lib]]
+name = "BinaryMasks"
+precompileModules = true
+
+[[lean_lib]]
+name = "BinaryClimb"
+precompileModules = true
+
+[[lean_lib]]
+name = "BinaryDuo"
+precompileModules = true
+
+[[lean_lib]]
+name = "BinaryLadder"
+precompileModules = true
+
+[[lean_lib]]
+name = "BinaryGuide"
+precompileModules = true
+
+[[lean_lib]]
+name = "JointStride"
+precompileModules = true
+
+[[lean_lib]]
+name = "BinaryTiles"
+precompileModules = true
+
+[[lean_lib]]
+name = "FrameStage"
+precompileModules = true
+
+[[lean_lib]]
+name = "JointDistributed"
+precompileModules = true
+
+[[lean_lib]]
+name = "BinaryMatch"
+precompileModules = true
+
+[[lean_lib]]
+name = "BinaryFamilies"
+precompileModules = true
+
+[[lean_lib]]
+name = "BinaryChoices"
+precompileModules = true
+
+[[lean_lib]]
+name = "BinaryInside"
+precompileModules = true
+
+[[lean_lib]]
+name = "BinaryStream"
+precompileModules = true
+
+[[lean_lib]]
+name = "SixThin"
+precompileModules = true
+
+[[lean_lib]]
+name = "SixTables"
+precompileModules = true
+
+[[lean_lib]]
+name = "QuarticWords"
+precompileModules = true
+
+[[lean_lib]]
+name = "BinaryIntervals"
+precompileModules = true
+
+[[lean_lib]]
+name = "BinaryBatches"
+precompileModules = true
+
+[[lean_lib]]
+name = "QuinarySteps"
+precompileModules = true
+
+[[lean_lib]]
+name = "DeferredRows"
+precompileModules = true
